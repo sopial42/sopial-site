@@ -3,222 +3,313 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sopial — Confrontez-vous, vraiment !</title>
-<meta name="description" content="On sait coder vite. Alors on ne code pas tout de suite. Sopial accompagne les fondateurs de l'idée à la levée.">
+<title>Sopial — Confrontez-vous, vraiment.</title>
+<meta name="description" content="Sopial accompagne les fondateurs de l'idée aux premiers clients, puis jusqu'à la croissance ou la levée de fonds.">
+<meta name="sopial-api" content="">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=1796057284">
-<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<link rel="stylesheet" href="style.css?v=1796069040">
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
 
-<header class="hud">
-  <a class="hud-logo" href="#top">SOPIAL</a>
-  <div class="hud-stats" aria-live="polite">
-    <span>ALT <b id="alt">0000</b> M</span>
-    <span>PREUVE <b id="hud-proof">-</b>/5</span>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">Sopial</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#problemes">Où en êtes-vous ?</a>
+      <a href="#diagnostic">Diagnostic</a>
+      <a href="#methode">Méthode</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#cas">Cas pratique</a>
+    </nav>
+    <a class="btn btn-sm btn-accent" href="#diagnostic">Faire le diagnostic</a>
   </div>
 </header>
 
-<main>
-  <section id="top" class="screen hero" data-alt="0">
-    <p class="kicker">SOPIAL PRÉSENTE</p>
-    <h1 class="pixel-title big"><span class="nowrap">CONFRONTEZ&#8209;VOUS,</span><br>VRAIMENT&nbsp;!</h1>
-    <div class="card hero-card">
-      <p class="why">Nous croyons que chaque fondateur mérite de voir son idée décoller.</p>
-      <div class="alliance">
-        <p class="side"><span>VOUS</span>vision</p>
-        <span class="link" aria-label="et">⇄</span>
-        <p class="side"><span>NOUS</span>méthode, outils, réseau</p>
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Accompagnement de fondateurs · sur candidature</p>
+        <h1>Confrontez&#8209;vous,<br>vraiment.</h1>
+        <p class="punch">Le plus cher, pour une startup, c'est de construire ce que personne n'achète.</p>
+        <p class="lead">Nous croyons que chaque fondateur mérite de voir son idée décoller.</p>
+        <div class="alliance">
+          <div><span>Vous</span><b>la vision</b></div>
+          <i aria-hidden="true">⇄</i>
+          <div class="us"><span>Nous</span><b>la méthode, les outils, le réseau</b></div>
+        </div>
+        <p class="focus">Cet alliage vous permet de vous concentrer sur ce qui compte vraiment :<br><strong>vos utilisateurs, votre produit.</strong></p>
+        <div class="cta-row">
+          <a class="btn btn-accent" href="#diagnostic">Faire le diagnostic <small>5 min · estimation immédiate</small></a>
+          <a class="btn btn-ghost" href="#problemes">Où en êtes-vous ? ↓</a>
+        </div>
       </div>
-      <p>Cet alliage vous permet de vous concentrer sur ce qui compte vraiment :</p>
-      <p class="unique">VOS UTILISATEURS.</p>
+      <aside class="mirror" aria-label="Trois questions">
+        <p class="mirror-k">Trois questions, avant d'aller plus loin</p>
+        <ol>
+          <li><span>01</span>Combien d'inconnus ont déjà payé pour votre idée ?</li>
+          <li><span>02</span>Que font tous vos concurrents… que vous refusez de faire ?</li>
+          <li><span>03</span>Si votre produit n'avait qu'une fonctionnalité, laquelle ?</li>
+        </ol>
+        <p class="mirror-f">Si l'une d'elles vous met mal à l'aise, vous êtes au bon endroit.</p>
+        <a class="mirror-cta" href="#diagnostic">Répondre aux 14 questions →</a>
+      </aside>
     </div>
-    <div class="duo stack">
-      <details class="card fold">
-        <summary><span class="level-tag">NOTRE MÉTHODE</span><span class="fold-icon" aria-hidden="true">+</span></summary>
-        <ul class="checks">
-          <li><b>Nous planifions ensemble</b> : quelles sont vos hypothèses ? Quels sont les besoins applicatifs et techniques qui en découlent ? Comment mesurer le résultat ?</li>
-          <li><b>Vous avancez en autonomie</b> : grâce à une flotte d'agents IA autonomes, sécurisés et cadrés, pour réaliser et challenger ce qui a été planifié.</li>
-        </ul>
-        <p class="fold-final">De l'idée à la levée de fonds, nous itérons.</p>
-      </details>
-      <details class="card fold">
-        <summary><span class="level-tag">NOS MANTRAS</span><span class="fold-icon" aria-hidden="true">+</span></summary>
-        <ul class="checks">
-          <li><b>On code le moins possible</b>, car nous savons coder vite.</li>
+  </section>
+
+  <section id="problemes" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Où en êtes-vous ?</p>
+      <h2>Laquelle de ces phrases<br>auriez-vous pu dire ?</h2>
+      <p class="sub">Une phrase vous ressemble ? Cliquez : ce qu'on fait, et la preuve qu'on l'a déjà fait.</p>
+      <div class="tracks">
+        <div class="track">
+          <div class="track-head"><span class="tag">Lancer</span><p>Vous cherchez vos premiers clients qui paient.</p></div>
+          <div class="problems">
+            <details class="problem">
+              <summary><q>J'ai une idée, mais je ne sais pas si quelqu'un paiera pour.</q></summary>
+              <div class="answer">
+                <p><b>Ce qu'on fait.</b> Avant d'écrire une ligne de code, on met votre idée face à ceux qui l'achèteront : un discours de cinq minutes, une maquette, une page avec un prix. On vise des précommandes, pas des compliments.</p>
+                <p class="proof-line"><b>La preuve.</b> Nos propres prototypes, construits pour un budget minime jusqu'aux premiers utilisateurs. Krust et Kotai suivent ce chemin en ce moment.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><q>J'ai codé mon produit avec l'IA, et ça part dans tous les sens.</q></summary>
+              <div class="answer">
+                <p><b>Ce qu'on fait.</b> On remet le produit d'aplomb : besoins cadrés, garde-fous (tests, sécurité), usage mesuré. Puis on retire ce qui ne sert à personne.</p>
+                <p class="proof-line"><b>La preuve.</b> Une application métier passée de 1 à 10, construite avec nos agents IA et leurs garde-fous.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><q>J'ai des utilisateurs, mais ils n'utilisent pas ce que je développe.</q></summary>
+              <div class="answer">
+                <p><b>Ce qu'on fait.</b> On mesure d'abord ce qui sert vraiment, on ne garde que ça, et on ne construit la suite qu'à partir de ce que font vos utilisateurs.</p>
+                <p class="proof-line"><b>La preuve.</b> <a href="#cas">Notre cas pratique : 200 boutons, 3 utilisés.</a></p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="track track-b">
+          <div class="track-head"><span class="tag tag-b">Accélérer</span><p>Vous avez des clients, et un cap à passer : garanties, croissance ou levée.</p></div>
+          <div class="problems">
+            <details class="problem">
+              <summary><q>Un gros client ou un investisseur me demande des garanties.</q></summary>
+              <div class="answer">
+                <p><b>Ce qu'on fait.</b> Audit de sécurité et de stabilité, mise à niveau, puis réponse à son questionnaire. Ce qui était un frein devient un argument.</p>
+                <p class="proof-line"><b>La preuve.</b> La sécurité est l'une de nos spécialités : nos propres produits passent par les mêmes garde-fous.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><q>Mon produit marche, mais je ne trouve pas de nouveaux clients.</q></summary>
+              <div class="answer">
+                <p><b>Ce qu'on fait.</b> Un canal d'acquisition à la fois, mesuré. On garde ce qui ramène des clients qui paient, on coupe le reste.</p>
+                <p class="proof-line"><b>La preuve.</b> crrsp, accompagné sur cette étape.</p>
+              </div>
+            </details>
+            <details class="problem">
+              <summary><q>Je veux lever des fonds, et je ne sais pas par où commencer.</q></summary>
+              <div class="answer">
+                <p><b>Ce qu'on fait.</b> L'audit qu'un investisseur fera, mais avant lui. Puis la préparation du dossier, et la mise en relation avec notre réseau.</p>
+                <p class="proof-line"><b>La preuve.</b> Une levée d'un million d'euros accompagnée, GalaxyGym, et notre propre levée de 50 k€.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+      <p class="center"><a class="btn btn-accent" href="#diagnostic">Faire le diagnostic <small>5 min · estimation immédiate</small></a></p>
+    </div>
+  </section>
+
+  <section class="proof-band">
+    <div class="wrap">
+      <ul class="proofs" aria-label="Nos résultats">
+        <li><b>2 prototypes</b><span>menés jusqu'aux premiers utilisateurs pour un budget minime</span></li>
+        <li><b>1 → 10</b><span>une application métier mise à l'échelle</span></li>
+        <li><b>50 k€</b><span>levés sur notre propre produit, créé de zéro</span></li>
+        <li><b>1 M€</b><span>de levée de fonds accompagnée avec notre réseau</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="diagnostic" class="section diag">
+    <div class="wrap">
+      <div class="diag-grid">
+        <div class="diag-main">
+          <div class="diag-head">
+          <p class="eyebrow">Diagnostic · 14 questions · 5 minutes</p>
+          <h2>Où en est vraiment<br>votre projet ?</h2>
+          <p class="sub">Votre histoire, votre différence, vos preuves, votre produit, puis vos moyens. Chaque réponse fait bouger notre lecture, votre profil et le prix de l'accompagnement : vous voyez son effet avant de cliquer. Changez d'avis autant que vous voulez : chaque question se rejoue.</p>
+          </div>
+          <nav class="chips" id="chips" aria-label="Questions"></nav>
+          <div class="quiz">
+            <div class="qstack" id="qstack"></div>
+            <div class="quiz-nav">
+              <button type="button" class="btn btn-ghost" id="prev">← Précédente</button>
+              <button type="button" class="btn" id="next">Suivante →</button>
+            </div>
+          </div>
+        </div>
+        <aside class="live" id="live" aria-live="polite">
+          <div class="live-top">
+            <p class="eyebrow">Votre accompagnement</p>
+            <span class="tag" id="prog">Lancer</span>
+          </div>
+          <div class="price-row">
+            <p class="monthly"><span id="monthly">0 €</span><small>/ mois</small></p>
+            <span class="delta-flash" id="flash"></span>
+          </div>
+          <p class="total" id="total">Répondez pour voir votre estimation.</p>
+          <div class="gauge" aria-hidden="true"><div class="gauge-fill" id="gauge"></div><div class="gauge-ghost" id="ghost"></div></div>
+          <ul class="legend" id="legend"></ul>
+          <label class="months" for="months"><span>Étalé sur</span><b id="months-out">5 mois</b></label>
+          <input type="range" id="months" min="2" max="12" step="1" value="5">
+          <div class="radar-wrap"><svg id="radar" viewBox="0 0 340 290" role="img" aria-label="Votre profil de projet"></svg></div>
+          <p class="next-step"><b>Votre prochain pas</b><span id="next-step">Répondez aux questions : il s'affiche ici.</span></p>
+          <p class="small">Estimation indicative, hors taxes, fixée avec vous après l'échange. S'y ajoute une part de 1 à 5 % de votre société, acquise seulement si le succès défini ensemble est atteint au bout d'un an.</p>
+        </aside>
+      </div>
+      <div class="mini" id="mini" aria-hidden="true"><span id="mini-prog">Lancer</span><b id="mini-price">0 €/mois</b></div>
+
+      <form class="apply" id="apply">
+        <div class="apply-head">
+          <h3>Envoyez-nous votre projet.</h3>
+          <p>Nous accompagnons peu de projets à la fois, pour les accompagner vraiment. Vos réponses et votre estimation sont jointes : on revient vers vous sous 48 h avec notre analyse.</p>
+        </div>
+        <div class="apply-fields">
+          <label>Prénom et nom<input name="nom" required autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Nom du projet<input name="projet" required></label>
+          <label class="wide">Votre projet en une phrase<textarea name="pitch" rows="2" required></textarea></label>
+          <label class="consent wide"><input type="checkbox" name="ok" required> <span>J'accepte que Sopial utilise ces informations pour me répondre. Elles restent confidentielles (<a href="confidentialite.html">en savoir plus</a>).</span></label>
+        </div>
+        <div class="apply-foot">
+          <button class="btn" type="submit">Envoyer ma candidature</button>
+          <p class="form-msg" id="apply-msg" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="methode" class="section dark">
+    <div class="wrap">
+      <p class="eyebrow">Notre méthode</p>
+      <h2>On sait coder vite.<br>Alors on ne code pas tout de suite.</h2>
+      <ol class="steps">
+        <li><span>01</span><h3>Nous planifions ensemble</h3><p>Quelles sont vos hypothèses ? Quels sont les besoins applicatifs et techniques qui en découlent ? Comment mesurer le résultat ?</p></li>
+        <li><span>02</span><h3>Vous avancez en autonomie</h3><p>Grâce à une flotte d'agents IA autonomes, sécurisés et cadrés, pour réaliser et challenger ce qui a été planifié.</p></li>
+        <li><span>03</span><h3>Nous mesurons</h3><p>Chaque décision est tracée, chaque impact mesuré. Ce qui ne sert pas disparaît.</p></li>
+      </ol>
+      <p class="loop">De l'idée à la levée de fonds, nous itérons.</p>
+      <div class="mantras">
+        <p class="eyebrow">Nos mantras</p>
+        <ul>
+          <li><b>On code le moins possible</b>, car nous savons coder vite. <span>Un prototype, c'est d'abord une maquette ou une page avec un prix. Le code vient quand vos clients l'ont demandé.</span></li>
           <li><b>Des process orientés utilisateur</b>, c'est la clé de la réussite à l'heure de l'intelligence artificielle.</li>
           <li><b>Chaque décision est tracée et ses impacts sont mesurés</b>, car l'écart entre votre produit et la réalité de vos utilisateurs peut être immense.</li>
         </ul>
-      </details>
-    </div>
-    <a class="scroll-hint" href="#pour-qui">PRENEZ DE LA HAUTEUR ▼</a>
-  </section>
-
-  <section id="pour-qui" class="screen" data-alt="1000">
-    <h2 class="pixel-title">VOUS ÊTES AU<br>BON ENDROIT SI…</h2>
-    <div class="card">
-      <ul class="checks">
-        <li>vous avez une idée, et peut-être déjà un produit ;</li>
-        <li>vous êtes prêt à vous entourer, à vous challenger et à vous donner les moyens de passer à l'étape suivante.</li>
-      </ul>
-      <p>Beaucoup de projets prometteurs calent parce qu'on en fait trop, trop vite. Nous faisons les choses dans l'ordre, et c'est pour ça que l'on atteindra vos objectifs.</p>
-    </div>
-  </section>
-
-  <section id="select-level" class="screen" data-alt="1800">
-    <p class="kicker blink-soft">PLAYER 1</p>
-    <h2 class="pixel-title">SELECT LEVEL</h2>
-    <nav class="level-select" aria-label="Choisir un niveau">
-      <a href="#niveau-1" class="level-tile"><b>1</b><span>CONFRONTATION</span><small>J'ai une idée</small></a>
-      <a href="#niveau-2" class="level-tile"><b>2</b><span>CONSTRUCTION</span><small>Mon produit existe et coince</small></a>
-      <a href="#niveaux-3-4" class="level-tile locked-tile"><b>3</b><span>ACCÉLÉRATION</span><small>🔒 Bientôt</small></a>
-      <a href="#niveaux-3-4" class="level-tile locked-tile"><b>4</b><span>EXPLOSION</span><small>🔒 Bientôt</small></a>
-    </nav>
-  </section>
-
-  <section id="niveau-1" class="screen" data-alt="2000">
-    <p class="level-tag">NIVEAU 1</p>
-    <h2 class="pixel-title">CONFRONTATION</h2>
-    <div class="card">
-      <p>Avant d'écrire une ligne de code, on met votre idée face à ceux qui l'achèteront. Une page avec un prix, une maquette cliquable, un service rendu à la main : on fabrique en quelques jours de quoi tester pour de vrai.</p>
-      <p class="rule">Notre règle : tant que personne ne l'achète, on ne construit pas.</p>
-      <p class="small">Le niveau est réussi quand des inconnus de votre cible ont précommandé, ou au moins demandé une démo ou un accès anticipé.</p>
-    </div>
-    <div class="quiz" data-q="q1"></div>
-    <div class="quiz" data-q="q2"></div>
-    <div class="quiz" data-q="q3"></div>
-    <button class="coin" data-stage="confrontation">INSERT COIN<small>Envoyer pour analyse</small></button>
-  </section>
-
-  <section id="niveau-2" class="screen" data-alt="4000">
-    <p class="level-tag">NIVEAU 2</p>
-    <h2 class="pixel-title">CONSTRUCTION</h2>
-    <div class="card">
-      <p>Votre idée tient : maintenant, on construit. On installe chez vous un environnement de développement par agents IA, avec des garde-fous précis : sécurité, tests, conformité.</p>
-      <p class="rule">Dans ce cadre, vous êtes libre.</p>
-      <p>On avance par sessions de 1 à 4 semaines, chacune avec un objectif fixé ensemble.</p>
-      <p><b>Votre produit existe déjà mais coince ?</b> On commence par une mise à niveau : sécurité, stabilité, garde-fous. C'est ce qui permet de passer les questionnaires des gros clients, les audits des investisseurs et la croissance sans casse.</p>
-    </div>
-    <div class="quiz" data-q="q4"></div>
-    <div class="quiz" data-q="q5"></div>
-    <div class="quiz" data-q="q6"></div>
-    <button class="coin" data-stage="construction">INSERT COIN<small>Envoyer pour analyse</small></button>
-  </section>
-
-  <section id="niveaux-3-4" class="screen" data-alt="8000">
-    <div class="locked-grid">
-      <div class="card locked">
-        <p class="level-tag">NIVEAU 3 🔒</p>
-        <h2 class="pixel-title sm">ACCÉLÉRATION</h2>
-        <p>Vos premiers clients sont là : on monte la machine pour en trouver d'autres.</p>
-      </div>
-      <div class="card locked">
-        <p class="level-tag">NIVEAU 4 🔒</p>
-        <h2 class="pixel-title sm">EXPLOSION</h2>
-        <p>Vous avez trouvé votre business : on lève des fonds, avec notre réseau.</p>
       </div>
     </div>
-    <form class="card notify" id="notify">
-      <p class="blink">COMING SOON</p>
-      <label for="notify-email">Être prévenu à l'ouverture</label>
-      <div class="row">
-        <input id="notify-email" type="email" required placeholder="vous@startup.fr" autocomplete="email">
-        <button type="submit" class="btn">ME PRÉVENIR</button>
-      </div>
-      <p class="small" id="notify-msg" hidden>C'est noté. On vous écrit dès que ça décolle.</p>
-    </form>
   </section>
 
-  <section id="ensemble" class="screen" data-alt="10000">
-    <h2 class="pixel-title">ENSEMBLE,<br>PAS CLIENT<br>ET FOURNISSEUR</h2>
-    <div class="card">
-      <p>On prend une petite part de votre société, en plus d'honoraires accessibles : on gagne surtout quand vous réussissez.</p>
-      <p>Aucun engagement au départ. On s'engage vraiment ensemble après une première preuve de succès, définie par écrit dès le premier jour.</p>
+  <section id="programmes" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Deux programmes</p>
+      <h2>Trouver son marché.<br>Puis passer à l'échelle.</h2>
+      <div class="programs">
+        <article class="program">
+          <p class="tag">Lancer</p>
+          <h3>De l'idée aux premiers clients qui paient.</h3>
+          <p class="for">Pour vous si vous avez une idée, une maquette, ou un produit codé vite qui ne décolle pas.</p>
+          <ul class="ticks">
+            <li>Confrontation au marché : discours, maquette, page avec un prix</li>
+            <li>Cadrage des besoins, puis construction avec nos agents et leurs garde-fous</li>
+            <li>Mesure de l'usage réel, à chaque étape</li>
+          </ul>
+          <p class="price">Un forfait mensuel, étalé sur la durée que vous choisissez.</p>
+        </article>
+        <article class="program">
+          <p class="tag tag-b">Accélérer</p>
+          <h3>Des premiers clients à la croissance, ou à la levée.</h3>
+          <p class="for">Pour vous si votre produit a des clients et que vous avez un cap à passer.</p>
+          <ul class="ticks">
+            <li>Audit de sécurité et de stabilité, mise à niveau</li>
+            <li>Acquisition, un canal à la fois</li>
+            <li>Audit investisseur, préparation, mise en relation avec notre réseau</li>
+          </ul>
+          <p class="price">Un fixe réduit, et surtout une part de votre réussite.</p>
+        </article>
+      </div>
+      <div class="together">
+        <h3>Ensemble, pas client et fournisseur.</h3>
+        <p>Garder votre entreprise ou lever des fonds : les deux se valent, on construit le plan pour le vôtre. En plus d'honoraires accessibles, nous prenons une part de 1 à 5 % de votre société. Aucun engagement au départ : la part n'est acquise que si le succès que nous aurons défini ensemble, par écrit, est atteint au bout d'un an.</p>
+      </div>
     </div>
   </section>
 
-  <section id="scores" class="screen" data-alt="12000">
-    <h2 class="pixel-title">HIGH SCORES</h2>
-    <ol class="card highscores">
-      <li><span>1UP</span>Un produit créé de zéro, ses premiers utilisateurs, 50 k€ levés.</li>
-      <li><span>2UP</span>Une levée d'un million d'euros accompagnée avec notre réseau.</li>
-      <li><span>3UP</span>Des prototypes réalisés pour un budget minime, jusqu'aux premiers utilisateurs.</li>
-      <li><span>4UP</span>Une application métier qui a grandi de 1 à 10.</li>
-    </ol>
+  <section id="cas" class="section soft">
+    <div class="wrap">
+      <p class="eyebrow">Cas pratique</p>
+      <h2>Ce qu'on a fait,<br>et qu'on ne refera plus.</h2>
+      <div class="case-grid">
+        <p><b>Le contexte.</b> Un produit métier, une équipe pressée, et l'IA qui permet de coder une fonctionnalité par jour.</p>
+        <p><b>Ce qu'on a fait.</b> Des centaines de boutons en quelques semaines, sans vérifier qui s'en servait.</p>
+        <p><b>Ce qu'on a mesuré.</b> Glissez le curseur, puis affichez l'usage réel.</p>
+      </div>
+      <div class="compare" id="compare">
+        <div class="pane before" aria-label="Avant : un écran surchargé">
+          <div class="appbar"><span>MonApp v12</span><span class="dots">● ● ●</span></div>
+          <div class="feature-grid" id="feature-grid"></div>
+        </div>
+        <div class="pane after" aria-label="Après : un écran centré sur l'essentiel">
+          <div class="appbar"><span>MonApp</span><span class="dots">● ● ●</span></div>
+          <div class="after-body">
+            <p class="after-title">Bonjour Claire</p>
+            <button type="button" class="big-action" tabindex="-1">Nouveau dossier</button>
+            <button type="button" class="big-action alt" tabindex="-1">Mes dossiers</button>
+            <button type="button" class="big-action alt" tabindex="-1">Partager</button>
+          </div>
+        </div>
+        <span class="ptag ptag-before">Avant</span><span class="ptag ptag-after">Après</span>
+        <input type="range" min="0" max="100" value="55" id="compare-range" aria-label="Glisser pour comparer avant et après">
+        <div class="handle" aria-hidden="true"></div>
+      </div>
+      <div class="compare-controls">
+        <button type="button" class="btn btn-ghost" id="heatmap-btn" aria-pressed="false">Afficher l'usage réel</button>
+        <p class="usage-stats" id="usage-stats" aria-live="polite"></p>
+      </div>
+      <p class="lesson"><b>La leçon.</b> Aujourd'hui, on mesure d'abord, et on ne garde que ce que vos utilisateurs utilisent.</p>
+      <p class="small">Illustration inspirée de cas réels.</p>
+    </div>
   </section>
 
-  <section id="diagnostic" class="screen" data-alt="15000">
-    <h2 class="pixel-title">VOTRE SCORE</h2>
-    <div class="card score" id="score">
-      <p class="empty">Répondez aux questions en montant : votre diagnostic s'affiche ici.</p>
-    </div>
-    <form class="card analyse" id="analyse">
-      <p class="level-tag" id="analyse-stage">ANALYSE</p>
-      <h3>Envoyez-nous vos réponses, on vous répond avec notre analyse.</h3>
-      <div class="fields">
-        <label>Prénom et nom<input name="nom" required autocomplete="name"></label>
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <label>Nom du projet<input name="projet" required></label>
-        <label class="wide">Votre projet en une phrase<textarea name="pitch" rows="3" required></textarea></label>
-      </div>
-      <label class="consent"><input type="checkbox" name="ok" required> <span>J'accepte que Sopial utilise ces informations pour me répondre. Elles restent confidentielles (<a href="confidentialite.html">en savoir plus</a>).</span></label>
-      <button class="coin" type="submit">INSERT COIN<small>Envoyer pour analyse</small></button>
-      <p class="small" id="analyse-msg" hidden></p>
-    </form>
-    <p class="small center">Rien ne quitte votre écran tant que vous n'envoyez pas. Aucun cookie, aucun traceur.</p>
-  </section>
-  <section id="jamais-plus" class="screen" data-alt="16000">
-    <p class="level-tag">BONUS STAGE · CAS PRATIQUES</p>
-    <h2 class="pixel-title">CE QU'ON A FAIT…<br>ET QU'ON NE<br>REFERA PLUS</h2>
-    <p class="case-title">CAS N°1 · 200 BOUTONS, 3 UTILISÉS</p>
-    <div class="card case">
-      <p><span class="case-tag">LE CONTEXTE</span>Un produit métier, une équipe pressée, et l'IA qui permet de coder une fonctionnalité par jour.</p>
-      <p><span class="case-tag">CE QU'ON A FAIT</span>Des centaines de boutons en quelques semaines, sans vérifier qui s'en servait.</p>
-      <p><span class="case-tag">CE QU'ON A MESURÉ</span>Glissez le curseur, puis affichez l'usage réel.</p>
-    </div>
-    <div class="compare card" id="compare">
-      <div class="pane before" aria-label="Avant : un écran surchargé">
-        <div class="appbar"><span>MonApp v12</span><span class="dots">● ● ●</span></div>
-        <div class="feature-grid" id="feature-grid"></div>
-      </div>
-      <div class="pane after" aria-label="Après : un écran centré sur l'essentiel">
-        <div class="appbar"><span>MonApp</span><span class="dots">● ● ●</span></div>
-        <div class="after-body">
-          <p class="after-title">Bonjour Claire 👋</p>
-          <button type="button" class="big-action">Nouveau dossier</button>
-          <button type="button" class="big-action alt">Mes dossiers</button>
-          <button type="button" class="big-action alt">Partager</button>
+  <section id="nous" class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">Qui sommes-nous</p>
+      <h2>Des fondateurs,<br>pas des consultants.</h2>
+      <div class="person">
+        <div class="avatar" aria-hidden="true">AD</div>
+        <div>
+          <h3>Axel Dhondt</h3>
+          <p>A créé un produit de zéro jusqu'à ses premiers utilisateurs et 50 k€ levés. A accompagné une levée d'un million d'euros. Conçoit la flotte d'agents IA de la méthode, avec la sécurité comme exigence de départ.</p>
         </div>
       </div>
-      <span class="tag tag-before">AVANT</span><span class="tag tag-after">APRÈS</span>
-      <input type="range" min="0" max="100" value="55" id="compare-range" aria-label="Glisser pour comparer avant et après">
-      <div class="handle" aria-hidden="true"></div>
-    </div>
-    <div class="compare-controls">
-      <button type="button" class="btn" id="heatmap-btn" aria-pressed="false">AFFICHER L'USAGE RÉEL</button>
-      <p class="usage-stats" id="usage-stats" aria-live="polite"></p>
-    </div>
-    <div class="card">
-      <p><span class="case-tag">LA LEÇON</span><b>Aujourd'hui, on mesure d'abord, et on ne garde que ce que vos utilisateurs utilisent.</b></p>
-      <p class="small">Illustration inspirée de cas réels.</p>
     </div>
   </section>
 
 </main>
 
-<a href="#top" class="to-top" id="to-top" aria-label="Revenir en haut de la page">▲<span>TOP</span></a>
+<a href="#top" class="to-top" id="to-top" aria-label="Revenir en haut de la page">↑</a>
 
-<footer class="site-footer">
-  <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="mailto:axel.dhondt@sopial.fr">Contact</a>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span>Sopial · Confrontez-vous, vraiment.</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="mailto:axel.dhondt@sopial.fr">Contact</a></span>
+  </div>
 </footer>
 
-
-<script src="quiz.js?v=1796057284"></script>
-<script src="compare.js?v=1796057284"></script>
-<script type="module" src="sky.js?v=1796057284"></script>
+<script src="compare.js?v=1796069040"></script>
+<script src="app.js?v=1796069040"></script>
 </body>
 </html>

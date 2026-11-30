@@ -38,8 +38,8 @@ btn.addEventListener('click', () => {
   const on = !compare.classList.contains('heatmap');
   compare.classList.toggle('heatmap', on);
   btn.setAttribute('aria-pressed', String(on));
-  btn.textContent = on ? "MASQUER L'USAGE" : "AFFICHER L'USAGE RÉEL";
-  if (on) range.value = 100, setSplit();
+  btn.textContent = on ? "Masquer l'usage" : "Afficher l'usage réel";
+  if (on) { range.value = 100; setSplit(); }
   const share = Object.values(USED).reduce((a, b) => a + b, 0);
   stats.textContent = on ? `${names.length} fonctionnalités · ${Object.keys(USED).length} vraiment utilisées · ${share} % des clics` : '';
 });
