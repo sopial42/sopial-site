@@ -97,6 +97,7 @@ QUESTIONS.forEach((q) => q.choices.sort((x, y) => x.cost - y.cost));
 const $ = (id) => document.getElementById(id);
 const API = document.querySelector('meta[name=sopial-api]')?.content || (location.hostname === 'localhost' ? '/api/candidature' : '');
 const answers = {};
+const details = {};
 let idx = 0;
 let months = 5;
 let monthsTouched = false;
@@ -148,9 +149,11 @@ QUESTIONS.forEach((q, qi) => {
     <p class="q-meta">Question ${qi + 1} sur ${QUESTIONS.length}<span class="phase">${q.phase}</span></p>
     <h3 class="q-title"></h3>${q.hint ? '<p class="q-hint"></p>' : ''}
     <div class="choices" role="group"></div>
-    <div class="reading"><div class="r-stack"><p class="r r-empty">Choisissez une réponse : notre lecture s'affiche ici.</p></div></div>`;
+    <div class="reading"><div class="r-stack"><p class="r r-empty">Choisissez une réponse : notre lecture s'affiche ici.</p></div></div>
+    <label class="q-detail"><span>Un détail à ajouter ? <small>facultatif</small></span><textarea rows="2" maxlength="600" placeholder="Votre contexte, un chiffre, une nuance…"></textarea></label>`;
   p.querySelector('.q-title').textContent = q.title;
   if (q.hint) p.querySelector('.q-hint').textContent = q.hint;
+  p.querySelector('.q-detail textarea').addEventListener('input', (e) => { details[q.id] = e.target.value.trim(); });
   p.querySelector('.choices').setAttribute('aria-label', q.title);
   const box = p.querySelector('.choices');
   const rs = p.querySelector('.r-stack');
@@ -393,7 +396,7 @@ $('apply').addEventListener('submit', async (e) => {
   const payload = {
     contact: { nom: f.get('nom'), email: f.get('email'), projet: f.get('projet'), pitch: f.get('pitch') },
     diagnostic: { preuve: LADDER[d.proof], prochainPas: d.next, total: d.total, mois: months, mensuel: monthly(d.total), detail: d.parts, profil: Object.fromEntries(AXES.map((a, i) => [a, Math.round(d.values[i])])) },
-    reponses: QUESTIONS.map((q) => ({ question: q.title, reponse: choiceOf(answers, q.id)?.label ?? null })),
+    reponses: QUESTIONS.map((q) => ({ question: q.title, reponse: choiceOf(answers, q.id)?.label ?? null, detail: details[q.id] || null })),
   };
   btn.disabled = true;
   msg.className = 'form-msg';
@@ -418,7 +421,7 @@ function mailto(p) {
   const body = [
     `Nom : ${p.contact.nom}`, `Email : ${p.contact.email}`, `Projet : ${p.contact.projet}`, `En une phrase : ${p.contact.pitch}`, '',
     `Preuve : ${d.preuve}`, `Estimation : ${d.mensuel} €/mois sur ${d.mois} mois (${d.total} € au total)`, `Prochain pas : ${d.prochainPas}`, '',
-    ...p.reponses.map((r) => `- ${r.question}\n  → ${r.reponse}`),
+    ...p.reponses.map((r) => `- ${r.question}\n  → ${r.reponse}${r.detail ? `\n  Détail : ${r.detail}` : ''}`),
   ].join('\n');
   return `mailto:axel.dhondt@sopial.fr?subject=${encodeURIComponent(`Candidature — ${p.contact.projet}`)}&body=${encodeURIComponent(body)}`;
 }

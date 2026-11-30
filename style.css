@@ -134,6 +134,10 @@ h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; line-height: 
 .delta.down { color: var(--b); }
 .reading { margin-top: 16px; }
 .r-stack { display: grid; }
+.q-detail { display: grid; gap: 6px; margin-top: 16px; font-size: .9rem; font-weight: 600; }
+.q-detail small { font-weight: 500; color: var(--muted); margin-left: 4px; }
+.q-detail textarea { width: 100%; resize: vertical; min-height: 56px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font: 400 .95rem/1.5 var(--font); color: var(--ink); }
+.q-detail textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(42, 86, 245, .15); }
 .r { grid-area: 1 / 1; margin: 0; padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; visibility: hidden; opacity: 0; transition: opacity .25s; }
 .r.on { visibility: visible; opacity: 1; }
 .r b { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
