@@ -1,6 +1,8 @@
 const LADDER = ['Conviction', 'Avis', 'Intention', 'Temps', 'Argent'];
 const AXES = ['Pourquoi', 'Client', 'Différence', 'Preuve', 'Produit', 'Solidité'];
+const BASE_MONTHLY = 250;
 const CATS = [
+  { id: 'socle', label: `Socle (${BASE_MONTHLY} €/mois)`, color: 'var(--ink)' },
   { id: 'base', color: 'var(--c1)' },
   { id: 'cadrage', label: 'Cadrage et positionnement', color: 'var(--c5)' },
   { id: 'produit', label: 'Produit et partenaires', color: 'var(--c2)' },
@@ -11,83 +13,83 @@ const SCALE = 15000;
 
 const QUESTIONS = [
   { id: 'why', cat: 'cadrage', phase: 'Votre histoire', title: "Qu'est-ce qui, dans votre vie, vous a amené à ce projet ?", choices: [
-    { label: "Je l'ai vécu : ce problème m'a coûté", cost: 150, axis: { Pourquoi: 100 }, say: 'La meilleure origine. Votre histoire sera votre premier argument de vente.' },
-    { label: "Je l'ai vu de près, chez mes clients ou mon employeur", cost: 300, axis: { Pourquoi: 85 }, say: 'Précieux : vous parlerez leur langue. Reste à vérifier qu’ils paieront.' },
-    { label: "Je l'ai repéré : le marché est là", cost: 600, axis: { Pourquoi: 55 }, say: 'Bien vu. Il faudra trouver des gens qui ont vraiment le problème, pas seulement un marché.' },
-    { label: "J'ai envie d'entreprendre, le sujet est venu ensuite", cost: 1000, axis: { Pourquoi: 30 }, say: 'Honnête. On commencera par chercher un problème qui vaut la peine d’être résolu.' },
+    { label: "Je l'ai vécu : ce problème m'a coûté", cost: 0, axis: { Pourquoi: 100 }, say: 'La meilleure origine. Votre histoire sera votre premier argument de vente.' },
+    { label: "Je l'ai vu de près, chez mes clients ou mon employeur", cost: 150, axis: { Pourquoi: 85 }, say: 'Précieux : vous parlerez leur langue. Reste à vérifier qu’ils paieront.' },
+    { label: "Je l'ai repéré : le marché est là", cost: 450, axis: { Pourquoi: 55 }, say: 'Bien vu. Il faudra trouver des gens qui ont vraiment le problème, pas seulement un marché.' },
+    { label: "J'ai envie d'entreprendre, le sujet est venu ensuite", cost: 850, axis: { Pourquoi: 30 }, say: 'Honnête. On commencera par chercher un problème qui vaut la peine d’être résolu.' },
   ] },
   { id: 'client', cat: 'cadrage', phase: 'Votre histoire', title: 'Votre premier client, vous pourriez lui donner un prénom ?', choices: [
-    { label: "Oui, et j'ai son numéro", cost: 150, axis: { Client: 100 }, say: 'Parfait : on l’appelle cette semaine.' },
-    { label: 'Je vois le profil, sans nom précis', cost: 400, axis: { Client: 60 }, say: 'Bon début. On va lui trouver un nom, puis vingt.' },
-    { label: 'Tout le monde peut en avoir besoin', cost: 900, axis: { Client: 15 }, say: "Quand c'est pour tout le monde, ce n'est pour personne. On choisira le premier qui paiera." },
+    { label: "Oui, et j'ai son numéro", cost: 0, axis: { Client: 100 }, say: 'Parfait : on l’appelle cette semaine.' },
+    { label: 'Je vois le profil, sans nom précis', cost: 250, axis: { Client: 60 }, say: 'Bon début. On va lui trouver un nom, puis vingt.' },
+    { label: 'Tout le monde peut en avoir besoin', cost: 750, axis: { Client: 15 }, say: "Quand c'est pour tout le monde, ce n'est pour personne. On choisira le premier qui paiera." },
   ] },
   { id: 'alt', cat: 'cadrage', phase: 'Votre histoire', title: "Aujourd'hui, sans vous, comment ce client s'en sort-il ?", choices: [
-    { label: 'Il bricole (Excel, un cahier, un prestataire) et ça lui coûte', cost: 150, axis: { Client: 100 }, say: 'Le meilleur signe : il paie déjà ce problème, en temps ou en argent.' },
-    { label: 'Il a une solution, mais elle le frustre', cost: 300, axis: { Client: 70 }, say: 'Bien. Il faudra être nettement meilleur sur ce qui le frustre, pas un peu meilleur partout.' },
-    { label: "Il ne sait pas encore qu'il a un problème", cost: 900, axis: { Client: 30 }, say: "Le plus difficile : il faudra d'abord lui faire découvrir le problème. C'est long et cher." },
+    { label: 'Il bricole (Excel, un cahier, un prestataire) et ça lui coûte', cost: 0, axis: { Client: 100 }, say: 'Le meilleur signe : il paie déjà ce problème, en temps ou en argent.' },
+    { label: 'Il a une solution, mais elle le frustre', cost: 150, axis: { Client: 70 }, say: 'Bien. Il faudra être nettement meilleur sur ce qui le frustre, pas un peu meilleur partout.' },
+    { label: "Il ne sait pas encore qu'il a un problème", cost: 750, axis: { Client: 30 }, say: "Le plus difficile : il faudra d'abord lui faire découvrir le problème. C'est long et cher." },
   ] },
   { id: 'refuse', cat: 'cadrage', phase: 'Votre différence', title: 'Que font tous vos concurrents… que vous refusez de faire ?', choices: [
-    { label: "Je sais précisément ce que j'élimine", cost: 150, axis: { Différence: 100 }, say: 'Rare et précieux : renoncer, c’est ce qui rend une offre lisible.' },
-    { label: "Je n'ai pas de concurrent", cost: 300, axis: { Différence: 40 }, say: "Il y en a toujours un : souvent Excel, un cahier, ou ne rien faire. C'est lui qu'il faut battre." },
-    { label: 'Je veux tout faire, en mieux', cost: 600, axis: { Différence: 25 }, say: "C'est le chemin le plus cher. On choisira ce que vous faites mieux que tout le monde, et ce que vous laissez." },
+    { label: "Je sais précisément ce que j'élimine", cost: 0, axis: { Différence: 100 }, say: 'Rare et précieux : renoncer, c’est ce qui rend une offre lisible.' },
+    { label: "Je n'ai pas de concurrent", cost: 150, axis: { Différence: 40 }, say: "Il y en a toujours un : souvent Excel, un cahier, ou ne rien faire. C'est lui qu'il faut battre." },
+    { label: 'Je veux tout faire, en mieux', cost: 450, axis: { Différence: 25 }, say: "C'est le chemin le plus cher. On choisira ce que vous faites mieux que tout le monde, et ce que vous laissez." },
   ] },
   { id: 'create', cat: 'cadrage', phase: 'Votre différence', title: "Qu'offrez-vous que personne n'offre ?", choices: [
-    { label: 'Une chose précise, que mes clients citent d’eux-mêmes', cost: 150, axis: { Différence: 100 }, say: "C'est votre océan bleu. On construit tout autour." },
-    { label: "Une chose précise, que je n'ai pas encore testée", cost: 300, axis: { Différence: 70 }, say: 'Prometteur. On la teste avant de la construire.' },
-    { label: 'Plusieurs petites améliorations', cost: 600, axis: { Différence: 35 }, say: 'Dix petits « mieux » ne font pas une raison de changer. On cherche la chose qui fait basculer.' },
-    { label: 'Un prix plus bas', cost: 800, axis: { Différence: 20 }, say: 'Le prix bas est la différence la plus facile à copier. On en cherche une plus solide.' },
+    { label: 'Une chose précise, que mes clients citent d’eux-mêmes', cost: 0, axis: { Différence: 100 }, say: "C'est votre océan bleu. On construit tout autour." },
+    { label: "Une chose précise, que je n'ai pas encore testée", cost: 150, axis: { Différence: 70 }, say: 'Prometteur. On la teste avant de la construire.' },
+    { label: 'Plusieurs petites améliorations', cost: 450, axis: { Différence: 35 }, say: 'Dix petits « mieux » ne font pas une raison de changer. On cherche la chose qui fait basculer.' },
+    { label: 'Un prix plus bas', cost: 650, axis: { Différence: 20 }, say: 'Le prix bas est la différence la plus facile à copier. On en cherche une plus solide.' },
   ] },
   { id: 'one', cat: 'cadrage', phase: 'Votre différence', title: "Si votre produit n'avait qu'une seule fonctionnalité, vous sauriez laquelle ?", choices: [
-    { label: 'Oui, en une phrase', cost: 150, axis: { Différence: 100 }, say: 'Parfait, on part de là.' },
-    { label: "J'hésite entre deux ou trois", cost: 300, axis: { Différence: 60 }, say: 'Normal. Vos clients vont trancher pour vous.' },
-    { label: 'Elles sont toutes indispensables', cost: 600, axis: { Différence: 20 }, say: 'Elles le sont peut-être… on laissera vos clients choisir. Souvent, ils en utilisent trois.' },
+    { label: 'Oui, en une phrase', cost: 0, axis: { Différence: 100 }, say: 'Parfait, on part de là.' },
+    { label: "J'hésite entre deux ou trois", cost: 150, axis: { Différence: 60 }, say: 'Normal. Vos clients vont trancher pour vous.' },
+    { label: 'Elles sont toutes indispensables', cost: 450, axis: { Différence: 20 }, say: 'Elles le sont peut-être… on laissera vos clients choisir. Souvent, ils en utilisent trois.' },
   ] },
   { id: 'proof', cat: 'base', phase: 'Vos preuves', title: "Qu'est-ce qui prouve aujourd'hui que votre idée est bonne ?", choices: [
-    { label: "Je pense que c'est une bonne idée", cost: 3000, proof: 0, say: "C'est là que tout commence. Une conviction n'est pas encore une preuve : on va la confronter." },
-    { label: 'Mes proches adorent', cost: 2500, proof: 1, say: 'Les proches sont bienveillants, et ne paieront pas. On va chercher des inconnus.' },
-    { label: "Des inconnus disent qu'ils l'achèteraient", cost: 2000, proof: 2, say: "Une intention, c'est encourageant. On va la transformer en engagement." },
-    { label: 'Des inconnus ont accepté une démo ou demandé un accès anticipé', cost: 1500, proof: 3, say: 'Ils vous ont donné leur temps. Prochaine marche : leur argent.' },
-    { label: "Quelqu'un a déjà payé ou précommandé", cost: 500, proof: 4, say: "C'est la meilleure preuve qui existe. On passe à la suite." },
+    { label: "Je pense que c'est une bonne idée", cost: 2500, proof: 0, say: "C'est là que tout commence. Une conviction n'est pas encore une preuve : on va la confronter." },
+    { label: 'Mes proches adorent', cost: 2000, proof: 1, say: 'Les proches sont bienveillants, et ne paieront pas. On va chercher des inconnus.' },
+    { label: "Des inconnus disent qu'ils l'achèteraient", cost: 1500, proof: 2, say: "Une intention, c'est encourageant. On va la transformer en engagement." },
+    { label: 'Des inconnus ont accepté une démo ou demandé un accès anticipé', cost: 1000, proof: 3, say: 'Ils vous ont donné leur temps. Prochaine marche : leur argent.' },
+    { label: "Quelqu'un a déjà payé ou précommandé", cost: 0, proof: 4, say: "C'est la meilleure preuve qui existe. On passe à la suite." },
   ] },
   { id: 'test', cat: 'cadrage', phase: 'Vos preuves', title: 'Vous avez 1 000 € et 15 jours pour prouver que quelqu’un paiera. Vous faites quoi ?', choices: [
-    { label: "Je fais une page avec un prix et je l'envoie à ma cible", cost: 150, axis: { Preuve: 100 }, say: 'Exactement notre réflexe.' },
-    { label: 'Je vais voir 20 clients potentiels', cost: 250, axis: { Preuve: 95 }, say: 'Excellent. On vous aide à poser les questions qui ne biaisent pas les réponses.' },
-    { label: 'Je ne sais pas encore', cost: 500, axis: { Preuve: 40 }, say: "C'est précisément notre métier." },
-    { label: 'Je code un prototype', cost: 750, axis: { Preuve: 25 }, say: "Tentant, et c'est le piège le plus courant : on vérifie d'abord, on code ensuite." },
+    { label: "Je fais une page avec un prix et je l'envoie à ma cible", cost: 0, axis: { Preuve: 100 }, say: 'Exactement notre réflexe.' },
+    { label: 'Je vais voir 20 clients potentiels', cost: 100, axis: { Preuve: 95 }, say: 'Excellent. On vous aide à poser les questions qui ne biaisent pas les réponses.' },
+    { label: 'Je ne sais pas encore', cost: 350, axis: { Preuve: 40 }, say: "C'est précisément notre métier." },
+    { label: 'Je code un prototype', cost: 600, axis: { Preuve: 25 }, say: "Tentant, et c'est le piège le plus courant : on vérifie d'abord, on code ensuite." },
   ] },
   { id: 'product', cat: 'produit', phase: 'Votre produit', title: 'Votre produit aujourd’hui ?', choices: [
-    { label: 'Rien encore', cost: 600, stage: 0, axis: { Produit: 10 }, say: 'Parfait, on part propre.' },
-    { label: 'Une maquette ou une présentation', cost: 300, stage: 0, axis: { Produit: 30 }, say: "C'est souvent tout ce qu'il faut pour vendre une première fois." },
-    { label: "Un prototype codé avec l'IA", cost: 1000, stage: 1, axis: { Produit: 50 }, say: "Classique. On le remet d'aplomb avant d'aller plus loin." },
-    { label: 'En ligne, avec des utilisateurs', cost: 750, stage: 2, axis: { Produit: 75 }, say: 'Belle étape. On mesure ce qui sert vraiment, on retire le reste.' },
-    { label: 'Des clients qui paient', cost: 500, stage: 3, axis: { Produit: 100 }, say: 'Bravo. Place à la croissance, sans casse.' },
+    { label: 'Rien encore', cost: 300, stage: 0, axis: { Produit: 10 }, say: 'Parfait, on part propre.' },
+    { label: 'Une maquette ou une présentation', cost: 0, stage: 0, axis: { Produit: 30 }, say: "C'est souvent tout ce qu'il faut pour vendre une première fois." },
+    { label: "Un prototype codé avec l'IA", cost: 700, stage: 1, axis: { Produit: 50 }, say: "Classique. On le remet d'aplomb avant d'aller plus loin." },
+    { label: 'En ligne, avec des utilisateurs', cost: 450, stage: 2, axis: { Produit: 75 }, say: 'Belle étape. On mesure ce qui sert vraiment, on retire le reste.' },
+    { label: 'Des clients qui paient', cost: 200, stage: 3, axis: { Produit: 100 }, say: 'Bravo. Place à la croissance, sans casse.' },
   ] },
   { id: 'partners', cat: 'produit', phase: 'Votre produit', title: 'Un partenaire ou une certification conditionne-t-il votre lancement ?', hint: 'Hébergement de données de santé (HDS), agrément, éditeur métier, place de marché, banque…', choices: [
-    { label: 'Non, rien ne me bloque', cost: 150, axis: { Solidité: 100 }, say: 'Tant mieux : vous maîtrisez votre calendrier.' },
-    { label: 'Oui, et je sais exactement quoi faire', cost: 500, axis: { Solidité: 75 }, say: 'Bien. On l’intègre au plan dès le premier jour.' },
-    { label: 'Je ne sais pas', cost: 800, axis: { Solidité: 45 }, say: 'À vérifier tout de suite : mieux vaut le savoir avant de coder qu’après.' },
-    { label: "Oui, et c'est encore flou", cost: 1200, axis: { Solidité: 30 }, say: "C'est souvent ce qui décide du calendrier. On le clarifie en premier." },
+    { label: 'Non, rien ne me bloque', cost: 0, axis: { Solidité: 100 }, say: 'Tant mieux : vous maîtrisez votre calendrier.' },
+    { label: 'Oui, et je sais exactement quoi faire', cost: 350, axis: { Solidité: 75 }, say: 'Bien. On l’intègre au plan dès le premier jour.' },
+    { label: 'Je ne sais pas', cost: 650, axis: { Solidité: 45 }, say: 'À vérifier tout de suite : mieux vaut le savoir avant de coder qu’après.' },
+    { label: "Oui, et c'est encore flou", cost: 1050, axis: { Solidité: 30 }, say: "C'est souvent ce qui décide du calendrier. On le clarifie en premier." },
   ] },
   { id: 'sec', cat: 'secu', phase: 'Votre produit', title: 'Un gros client vous envoie demain son questionnaire de sécurité. Vous…', choices: [
-    { label: '…le remplissez tranquillement', cost: 150, axis: { Solidité: 100 }, say: 'Rare, et c’est un vrai argument commercial.' },
-    { label: '…bricolez une réponse', cost: 750, axis: { Solidité: 55 }, say: "Comme la plupart. C'est réparable vite." },
-    { label: '…découvrez que ça existe', cost: 1500, axis: { Solidité: 15 }, say: "Rien de grave : c'est l'une de nos spécialités." },
+    { label: '…le remplissez tranquillement', cost: 0, axis: { Solidité: 100 }, say: 'Rare, et c’est un vrai argument commercial.' },
+    { label: '…bricolez une réponse', cost: 600, axis: { Solidité: 55 }, say: "Comme la plupart. C'est réparable vite." },
+    { label: '…découvrez que ça existe', cost: 1350, axis: { Solidité: 15 }, say: "Rien de grave : c'est l'une de nos spécialités." },
   ] },
   { id: 'goal', cat: 'cap', phase: 'Vos moyens', title: 'À terme, vous voulez…', choices: [
-    { label: 'Je ne sais pas encore', cost: 250, say: 'Normal à ce stade. Vos premiers clients vous aideront à choisir.' },
-    { label: 'Garder mon entreprise et la faire grandir', cost: 500, say: 'Un très bon choix : on construit pour la rentabilité.' },
-    { label: 'Lever des fonds', cost: 1000, say: 'On prépare ce que les investisseurs regardent, et on vous présente à notre réseau.' },
+    { label: 'Je ne sais pas encore', cost: 0, say: 'Normal à ce stade. Vos premiers clients vous aideront à choisir.' },
+    { label: 'Garder mon entreprise et la faire grandir', cost: 250, say: 'Un très bon choix : on construit pour la rentabilité.' },
+    { label: 'Lever des fonds', cost: 750, say: 'On prépare ce que les investisseurs regardent, et on vous présente à notre réseau.' },
   ] },
   { id: 'funding', cat: 'cap', phase: 'Vos moyens', title: 'Comment financez-vous les prochains mois ?', choices: [
-    { label: 'Mes fonds propres ou mes revenus', cost: 150, say: 'Vous gardez la main : on construit pour être rentable vite.' },
-    { label: "Prêt d'honneur, BPI ou subvention", cost: 300, say: 'Bien joué. On s’assure que chaque euro serve une preuve.' },
-    { label: 'Des investisseurs sont déjà entrés', cost: 500, say: 'On prépare aussi ce qu’ils attendent : des chiffres, réguliers.' },
-    { label: 'Rien encore', cost: 700, say: 'On vous aide à monter le financement : prêts d’honneur, BPI, puis notre réseau.' },
+    { label: 'Mes fonds propres ou mes revenus', cost: 0, say: 'Vous gardez la main : on construit pour être rentable vite.' },
+    { label: "Prêt d'honneur, BPI ou subvention", cost: 150, say: 'Bien joué. On s’assure que chaque euro serve une preuve.' },
+    { label: 'Des investisseurs sont déjà entrés', cost: 350, say: 'On prépare aussi ce qu’ils attendent : des chiffres, réguliers.' },
+    { label: 'Rien encore', cost: 550, say: 'On vous aide à monter le financement : prêts d’honneur, BPI, puis notre réseau.' },
   ] },
   { id: 'time', cat: 'cap', phase: 'Vos moyens', title: 'Combien de temps y consacrez-vous ?', choices: [
-    { label: 'Plein temps', cost: 300, months: 4, say: 'Le rythme idéal pour avancer vite. Le prix est étalé sur 4 mois, à ajuster.' },
-    { label: "À côté d'un emploi", cost: 600, months: 6, say: 'Faisable. On découpe en étapes courtes, étalées sur 6 mois.' },
-    { label: 'Une équipe y travaille déjà', cost: 900, months: 4, say: 'On s’intègre à votre équipe, avec ses outils.' },
+    { label: 'Plein temps', cost: 0, months: 4, say: 'Le rythme idéal pour avancer vite. Le prix est étalé sur 4 mois, à ajuster.' },
+    { label: "À côté d'un emploi", cost: 300, months: 6, say: 'Faisable. On découpe en étapes courtes, étalées sur 6 mois.' },
+    { label: 'Une équipe y travaille déjà', cost: 600, months: 4, say: 'On s’intègre à votre équipe, avec ses outils.' },
   ] },
 ];
 
@@ -113,8 +115,9 @@ function compute(ans) {
   const parts = Object.fromEntries(CATS.map((k) => [k.id, 0]));
   for (const q of QUESTIONS) {
     const ch = c(q.id);
-    if (ch) parts[q.cat] += q.id === 'proof' && paying ? 1500 : ch.cost;
+    if (ch) parts[q.cat] += q.id === 'proof' && paying ? 1000 : ch.cost;
   }
+  parts.socle = BASE_MONTHLY * months;
   const total = Object.values(parts).reduce((a, b) => a + b, 0);
 
   const axis = Object.fromEntries(AXES.map((a) => [a, []]));
@@ -204,7 +207,7 @@ function choose(qi, i) {
 }
 
 /* ---------- panneau en direct ---------- */
-let shownPrice = 0;
+let shownPrice = BASE_MONTHLY;
 let priceAnim = null;
 function animatePrice(target) {
   cancelAnimationFrame(priceAnim);
@@ -242,7 +245,7 @@ CATS.forEach((c) => {
   gauge.appendChild(s);
 });
 
-const monthly = (total) => (total ? Math.round(total / months / 50) * 50 : 0);
+const monthly = (total) => Math.round(total / months / 10) * 10;
 
 function paint() {
   const d = compute(answers);
@@ -258,7 +261,7 @@ function paint() {
       b.setAttribute('aria-pressed', String(chosen === j));
       const delta = compute({ ...answers, [q.id]: j }).total - d.total;
       const em = b.querySelector('.delta');
-      em.textContent = delta ? `${delta > 0 ? '+' : '−'} ${euros(Math.abs(delta))}` : (chosen === j ? 'actuel' : '');
+      em.textContent = chosen === j ? 'actuel' : `${delta < 0 ? '−' : '+'} ${euros(Math.abs(delta))}`;
       em.className = `delta ${delta > 0 ? 'up' : delta < 0 ? 'down' : ''}`;
     });
     p.querySelectorAll('.r').forEach((r, j) => r.classList.toggle('on', chosen === undefined ? j === 0 : j === chosen + 1));
@@ -278,7 +281,7 @@ function paint() {
   $('mini-prog').textContent = d.program;
   animatePrice(monthly(d.total));
   $('mini-price').textContent = `${euros(monthly(d.total))}/mois`;
-  $('total').textContent = d.total ? `Soit ${euros(d.total)} au total, sur ${months} mois.` : 'Répondez pour voir votre estimation.';
+  $('total').textContent = `Soit ${euros(d.total)} au total, sur ${months} mois.`;
   $('months-out').textContent = `${months} mois`;
 
   let x = 0;
