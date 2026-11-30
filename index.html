@@ -8,7 +8,7 @@
 <meta name="sopial-api" content="">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=1796069849">
+<link rel="stylesheet" href="style.css?v=1796069974">
 </head>
 <body>
 
@@ -20,7 +20,6 @@
       <a href="#diagnostic">Diagnostic</a>
       <a href="#methode">Méthode</a>
       <a href="#programmes">Programmes</a>
-      <a href="#cas">Cas pratique</a>
     </nav>
     <a class="btn btn-sm btn-accent" href="#diagnostic">Faire le diagnostic</a>
   </div>
@@ -90,7 +89,7 @@
               <summary><q>J'ai des utilisateurs, mais l'engagement est trop faible.</q></summary>
               <div class="answer">
                 <p><b>Ce qu'on fait.</b> On mesure ce que vos utilisateurs font vraiment, on ne garde que ce qui sert, et on construit la suite à partir de leurs usages, pas de nos intuitions.</p>
-                <p class="proof-line"><b>La preuve.</b> Une application métier passée de 1 à 10. <a href="#cas">Et notre cas pratique : 200 boutons, 3 utilisés.</a></p>
+                <p class="proof-line"><b>La preuve.</b> Une application métier passée de 1 à 10.</p>
               </div>
             </details>
           </div>
@@ -255,42 +254,6 @@
     </div>
   </section>
 
-  <section id="cas" class="section soft">
-    <div class="wrap">
-      <p class="eyebrow">Cas pratique</p>
-      <h2>Ce qu'on a fait,<br>et qu'on ne refera plus.</h2>
-      <div class="case-grid">
-        <p><b>Le contexte.</b> Un produit métier, une équipe pressée, et l'IA qui permet de coder une fonctionnalité par jour.</p>
-        <p><b>Ce qu'on a fait.</b> Des centaines de boutons en quelques semaines, sans vérifier qui s'en servait.</p>
-        <p><b>Ce qu'on a mesuré.</b> Glissez le curseur, puis affichez l'usage réel.</p>
-      </div>
-      <div class="compare" id="compare">
-        <div class="pane before" aria-label="Avant : un écran surchargé">
-          <div class="appbar"><span>MonApp v12</span><span class="dots">● ● ●</span></div>
-          <div class="feature-grid" id="feature-grid"></div>
-        </div>
-        <div class="pane after" aria-label="Après : un écran centré sur l'essentiel">
-          <div class="appbar"><span>MonApp</span><span class="dots">● ● ●</span></div>
-          <div class="after-body">
-            <p class="after-title">Bonjour Claire</p>
-            <button type="button" class="big-action" tabindex="-1">Nouveau dossier</button>
-            <button type="button" class="big-action alt" tabindex="-1">Mes dossiers</button>
-            <button type="button" class="big-action alt" tabindex="-1">Partager</button>
-          </div>
-        </div>
-        <span class="ptag ptag-before">Avant</span><span class="ptag ptag-after">Après</span>
-        <input type="range" min="0" max="100" value="55" id="compare-range" aria-label="Glisser pour comparer avant et après">
-        <div class="handle" aria-hidden="true"></div>
-      </div>
-      <div class="compare-controls">
-        <button type="button" class="btn btn-ghost" id="heatmap-btn" aria-pressed="false">Afficher l'usage réel</button>
-        <p class="usage-stats" id="usage-stats" aria-live="polite"></p>
-      </div>
-      <p class="lesson"><b>La leçon.</b> Aujourd'hui, on mesure d'abord, et on ne garde que ce que vos utilisateurs utilisent.</p>
-      <p class="small">Illustration inspirée de cas réels.</p>
-    </div>
-  </section>
-
   <section id="nous" class="section">
     <div class="wrap narrow">
       <p class="eyebrow">Qui sommes-nous</p>
@@ -316,7 +279,6 @@
   </div>
 </footer>
 
-<script src="compare.js?v=1796069849"></script>
-<script src="app.js?v=1796069849"></script>
+<script src="app.js?v=1796069974"></script>
 </body>
 </html>
