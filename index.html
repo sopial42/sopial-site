@@ -8,7 +8,7 @@
 <meta name="sopial-api" content="">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=1796069390">
+<link rel="stylesheet" href="style.css?v=1796069498">
 </head>
 <body>
 
@@ -47,11 +47,23 @@
   <section id="problemes" class="section">
     <div class="wrap">
       <p class="eyebrow">Où en êtes-vous ?</p>
-      <h2>Laquelle de ces phrases<br>auriez-vous pu dire ?</h2>
-      <p class="sub">Une phrase vous ressemble ? Cliquez : ce qu'on fait, et la preuve qu'on l'a déjà fait.</p>
-      <div class="tracks">
-        <div class="track">
-          <div class="track-head"><span class="tag">Lancer</span><p>Vous cherchez vos premiers clients qui paient.</p></div>
+      <h2>Choisissez votre situation.</h2>
+      <div class="zones" role="group" aria-label="Votre situation">
+        <button type="button" class="zone" data-track="lancer" aria-pressed="false" aria-controls="track-lancer">
+          <span class="zone-k">Lancer</span>
+          <span class="zone-t">Vous cherchez vos premiers clients qui paient.</span>
+          <span class="zone-a" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="zone zone-b" data-track="accelerer" aria-pressed="false" aria-controls="track-accelerer">
+          <span class="zone-k">Accélérer</span>
+          <span class="zone-t">Vous avez des clients, et un cap à passer : garanties, croissance ou levée.</span>
+          <span class="zone-a" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="track-stage" id="track-stage">
+        <div class="track-empty"><p>Choisissez une situation : les phrases qui vous ressemblent apparaissent ici.</p></div>
+        <div class="track-list" id="track-lancer" data-track="lancer">
+          <p class="track-q">Laquelle de ces phrases auriez-vous pu dire ?</p>
           <div class="problems">
             <details class="problem">
               <summary><q>J'ai une idée, mais je ne sais pas si quelqu'un paiera pour.</q></summary>
@@ -76,8 +88,8 @@
             </details>
           </div>
         </div>
-        <div class="track track-b">
-          <div class="track-head"><span class="tag tag-b">Accélérer</span><p>Vous avez des clients, et un cap à passer : garanties, croissance ou levée.</p></div>
+        <div class="track-list" id="track-accelerer" data-track="accelerer">
+          <p class="track-q">Laquelle de ces phrases auriez-vous pu dire ?</p>
           <div class="problems">
             <details class="problem">
               <summary><q>Un gros client ou un investisseur me demande des garanties.</q></summary>
@@ -294,7 +306,7 @@
   </div>
 </footer>
 
-<script src="compare.js?v=1796069390"></script>
-<script src="app.js?v=1796069390"></script>
+<script src="compare.js?v=1796069498"></script>
+<script src="app.js?v=1796069498"></script>
 </body>
 </html>

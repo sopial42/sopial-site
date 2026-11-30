@@ -428,5 +428,30 @@ function mailto(p) {
   return `mailto:axel.dhondt@sopial.fr?subject=${encodeURIComponent(`Candidature — ${p.contact.projet}`)}&body=${encodeURIComponent(body)}`;
 }
 
+const zones = [...document.querySelectorAll('.zone')];
+const stage = $('track-stage');
+const lists = [...stage.querySelectorAll('.track-list')];
+let chosenTrack = null;
+function showTrack(peek) {
+  lists.forEach((l) => {
+    l.classList.toggle('on', l.dataset.track === chosenTrack);
+    l.classList.toggle('peek', !chosenTrack && l.dataset.track === peek);
+    l.inert = l.dataset.track !== chosenTrack;
+  });
+  stage.classList.toggle('chosen', !!chosenTrack);
+  stage.classList.toggle('peeking', !chosenTrack && !!peek);
+}
+zones.forEach((z) => {
+  z.addEventListener('click', () => {
+    chosenTrack = z.dataset.track;
+    zones.forEach((x) => x.setAttribute('aria-pressed', String(x === z)));
+    z.parentElement.classList.add('has-choice');
+    showTrack();
+  });
+  z.addEventListener('pointerenter', () => showTrack(z.dataset.track));
+  z.addEventListener('pointerleave', () => showTrack());
+});
+showTrack();
+
 const toTop = $('to-top');
 addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > innerHeight * 0.8), { passive: true });
