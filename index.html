@@ -8,7 +8,7 @@
 <meta name="sopial-api" content="">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=1796070771">
+<link rel="stylesheet" href="style.css?v=1796070902">
 </head>
 <body>
 
@@ -47,35 +47,16 @@
     <div class="wrap">
       <p class="eyebrow">Où en êtes-vous ?</p>
       <h2>Choisissez votre situation.</h2>
-      <div class="zones" role="group" aria-label="Votre situation">
-        <button type="button" class="zone" data-track="lancer" aria-pressed="false" aria-controls="track-lancer">
-          <span class="zone-k">Lancer</span>
-          <span class="zone-t">Vous cherchez vos premiers clients qui paient.</span>
-          <span class="zone-a" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="zone zone-b" data-track="accelerer" aria-pressed="false" aria-controls="track-accelerer">
-          <span class="zone-k">Accélérer</span>
-          <span class="zone-t">Vous avez des clients, et un cap à passer : garanties, croissance ou levée.</span>
-          <span class="zone-a" aria-hidden="true">→</span>
-        </button>
-      </div>
-      <div class="track-stage" id="track-stage">
-        <div class="track-empty"><p>Choisissez une situation : les phrases qui vous ressemblent apparaissent ici.</p></div>
-        <div class="track-list" id="track-lancer" data-track="lancer">
-          <p class="track-q">Laquelle de ces phrases auriez-vous pu dire ?</p>
+      <p class="sub">Laquelle de ces phrases auriez-vous pu dire ?</p>
+      <div class="cols" id="cols">
+        <div class="col" data-track="lancer">
+          <div class="col-head"><span class="zone-k">Lancer</span><span class="zone-t">Vous cherchez vos premiers clients qui paient.</span></div>
           <div class="problems">
             <details class="problem" data-metric="proto">
               <summary><q>J'ai une idée, mais je ne sais pas par où commencer.</q></summary>
               <div class="answer">
                 <p><b>Ce qu'on fait.</b> Pas par le code. On met d'abord votre idée face à ceux qui l'achèteront : un discours de cinq minutes, une maquette, une page avec un prix. On vise des précommandes, pas des compliments.</p>
                 <p class="proof-line"><b>La preuve.</b> Nos propres prototypes, construits pour un budget minime jusqu'aux premiers utilisateurs. Krust et Kotai suivent ce chemin en ce moment.</p>
-              </div>
-            </details>
-            <details class="problem" data-metric="50k">
-              <summary><q>Je n'ai pas d'associé technique.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> Vous n'en avez pas besoin pour commencer. Nous cadrons avec vous ce qu'il faut construire, puis nos agents IA le réalisent, avec leurs garde-fous, sous votre contrôle.</p>
-                <p class="proof-line"><b>La preuve.</b> Notre propre produit, créé de zéro jusqu'à ses premiers utilisateurs et 50 k€ levés.</p>
               </div>
             </details>
             <details class="problem" data-metric="proto">
@@ -93,17 +74,14 @@
               </div>
             </details>
           </div>
+          <ul class="col-proofs" aria-label="Nos résultats : Lancer">
+            <li data-metric="proto" data-type="lancer"><b>2 prototypes</b><span>menés jusqu'aux premiers utilisateurs pour un budget minime</span></li>
+            <li data-metric="50k" data-type="lancer"><b>50 k€</b><span>levés sur notre propre produit, créé de zéro</span></li>
+          </ul>
         </div>
-        <div class="track-list" id="track-accelerer" data-track="accelerer">
-          <p class="track-q">Laquelle de ces phrases auriez-vous pu dire ?</p>
+        <div class="col col-b" data-track="accelerer">
+          <div class="col-head"><span class="zone-k">Accélérer</span><span class="zone-t">Vous avez des clients, et un cap à passer : garanties, croissance ou levée.</span></div>
           <div class="problems">
-            <details class="problem" data-metric="scale">
-              <summary><q>Mon produit marche, mais je ne trouve pas de nouveaux clients.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> Un canal d'acquisition à la fois, mesuré. On garde ce qui ramène des clients qui paient, on coupe le reste.</p>
-                <p class="proof-line"><b>La preuve.</b> Une application métier passée de 1 à 10 ; crrsp, accompagné sur cette étape.</p>
-              </div>
-            </details>
             <details class="problem" data-metric="scale">
               <summary><q>Mon produit grandit, et la technique ne suit plus.</q></summary>
               <div class="answer">
@@ -126,15 +104,12 @@
               </div>
             </details>
           </div>
+          <ul class="col-proofs" aria-label="Nos résultats : Accélérer">
+            <li data-metric="scale" data-type="accelerer"><b>1 → 10</b><span>une application métier mise à l'échelle</span></li>
+            <li data-metric="1m" data-type="accelerer"><b>1 M€</b><span>de levée de fonds accompagnée avec notre réseau</span></li>
+          </ul>
         </div>
       </div>
-      <p class="proofs-k">Ce que nous avons déjà fait</p>
-      <ul class="proofs" id="proofs" aria-label="Nos résultats">
-        <li data-metric="proto" data-type="lancer"><b>2 prototypes</b><span>menés jusqu'aux premiers utilisateurs pour un budget minime</span></li>
-        <li data-metric="50k" data-type="lancer"><b>50 k€</b><span>levés sur notre propre produit, créé de zéro</span></li>
-        <li data-metric="scale" data-type="accelerer"><b>1 → 10</b><span>une application métier mise à l'échelle</span></li>
-        <li data-metric="1m" data-type="accelerer"><b>1 M€</b><span>de levée de fonds accompagnée avec notre réseau</span></li>
-      </ul>
       <p class="center"><a class="btn btn-accent" href="#diagnostic">Reprenons la base ↓ <small>14 questions · 5 min</small></a></p>
     </div>
   </section>
@@ -279,6 +254,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=1796070771"></script>
+<script src="app.js?v=1796070902"></script>
 </body>
 </html>

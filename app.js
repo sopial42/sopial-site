@@ -429,35 +429,15 @@ function mailto(p) {
   return `mailto:axel.dhondt@sopial.fr?subject=${encodeURIComponent(`Candidature — ${p.contact.projet}`)}&body=${encodeURIComponent(body)}`;
 }
 
-const zones = [...document.querySelectorAll('.zone')];
-const stage = $('track-stage');
-const lists = [...stage.querySelectorAll('.track-list')];
-function pickTrack(track) {
-  zones.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.track === track)));
-  zones[0].parentElement.classList.add('has-choice');
-  lists.forEach((l) => { l.classList.toggle('on', l.dataset.track === track); l.inert = l.dataset.track !== track; });
-  stage.classList.add('chosen');
-  lightMetric(openMetric());
-}
-zones.forEach((z) => {
-  z.addEventListener('click', () => pickTrack(z.dataset.track));
-  z.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pickTrack(z.dataset.track); });
-});
-lists.forEach((l) => { l.inert = true; });
-const proofs = $('proofs');
+const cols = $('cols');
 function lightMetric(m) {
-  const track = document.querySelector('.track-list.on')?.dataset.track ?? null;
-  proofs.classList.toggle('lit', !!(m || track));
-  proofs.classList.toggle('typed', !m && !!track);
-  proofs.querySelectorAll('li').forEach((li) => {
-    li.classList.toggle('hl', li.dataset.metric === m);
-    li.classList.toggle('typed', li.dataset.type === track);
-  });
+  cols.classList.toggle('lit', !!m);
+  cols.querySelectorAll('.col-proofs li').forEach((li) => li.classList.toggle('hl', li.dataset.metric === m));
 }
-const openMetric = () => document.querySelector('.track-list.on .problem[open]')?.dataset.metric ?? null;
-document.querySelectorAll('.problem').forEach((d) => {
+const openMetric = () => cols.querySelector('.problem[open]')?.dataset.metric ?? null;
+cols.querySelectorAll('.problem').forEach((d) => {
   d.addEventListener('toggle', () => {
-    if (d.open) document.querySelectorAll('.problem[open]').forEach((o) => { if (o !== d) o.open = false; });
+    if (d.open) cols.querySelectorAll('.problem[open]').forEach((o) => { if (o !== d) o.open = false; });
     lightMetric(openMetric());
   });
   d.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') lightMetric(d.dataset.metric); });
