@@ -446,8 +446,13 @@ zones.forEach((z) => {
 lists.forEach((l) => { l.inert = true; });
 const proofs = $('proofs');
 function lightMetric(m) {
-  proofs.classList.toggle('lit', !!m);
-  proofs.querySelectorAll('li').forEach((li) => li.classList.toggle('hl', li.dataset.metric === m));
+  const track = document.querySelector('.track-list.on')?.dataset.track ?? null;
+  proofs.classList.toggle('lit', !!(m || track));
+  proofs.classList.toggle('typed', !m && !!track);
+  proofs.querySelectorAll('li').forEach((li) => {
+    li.classList.toggle('hl', li.dataset.metric === m);
+    li.classList.toggle('typed', li.dataset.type === track);
+  });
 }
 const openMetric = () => document.querySelector('.track-list.on .problem[open]')?.dataset.metric ?? null;
 document.querySelectorAll('.problem').forEach((d) => {

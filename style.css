@@ -55,10 +55,6 @@ h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; line-height: 
 .proof-band { padding: 40px 0 56px; border-top: 1px solid var(--line); }
 .proofs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
 .proofs li { padding: 24px 20px 0 0; }
-.proofs li:nth-child(1) b { color: var(--c1); }
-.proofs li:nth-child(2) b { color: var(--c2); }
-.proofs li:nth-child(3) b { color: var(--c3); }
-.proofs li:nth-child(4) b { color: #c27803; }
 .proofs b { display: block; font-size: 1.9rem; letter-spacing: -0.03em; }
 .proofs span { color: var(--muted); font-size: .92rem; }
 
@@ -311,11 +307,16 @@ h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; line-height: 
 .proofs-k { margin: 0 0 12px; font-weight: 600; color: var(--muted); }
 #proofs { gap: 12px; margin-bottom: 40px; }
 #proofs li { padding: 18px 18px; border-radius: 14px; background: #fff; border: 1.5px solid var(--line); transition: opacity .25s, border-color .25s, box-shadow .25s, transform .25s; }
+#proofs li[data-type=lancer] { color: var(--c1); }
+#proofs li[data-type=accelerer] { color: var(--b); }
 #proofs.lit li { opacity: .35; }
+#proofs.typed li.typed { opacity: 1; }
 #proofs.lit li.hl { opacity: 1; border-color: currentColor; transform: translateY(-3px); box-shadow: 0 16px 36px -22px rgba(16, 18, 22, .4); }
-#proofs li:nth-child(1) { color: var(--c1); }
-#proofs li:nth-child(2) { color: var(--c2); }
-#proofs li:nth-child(3) { color: var(--c3); }
-#proofs li:nth-child(4) { color: #c27803; }
 #proofs li span { color: var(--muted); }
 .problem.hl-src { border-color: var(--ink); }
+
+.track-list .problem { cursor: pointer; }
+.track-list[data-track=lancer] .problem[open] { border-color: var(--c1); box-shadow: 0 0 0 3px rgba(42, 86, 245, .12); }
+.track-list[data-track=accelerer] .problem[open] { border-color: var(--b); box-shadow: 0 0 0 3px rgba(15, 138, 95, .12); }
+.problem[open] summary::after { content: '✓'; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: .8rem; font-weight: 700; background: var(--c1); }
+.track-list[data-track=accelerer] .problem[open] summary::after { background: var(--b); }
