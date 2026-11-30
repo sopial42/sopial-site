@@ -92,6 +92,7 @@ const QUESTIONS = [
     { label: 'Une équipe y travaille déjà', cost: 600, months: 4, say: 'On s’intègre à votre équipe, avec ses outils.' },
   ] },
 ];
+QUESTIONS.forEach((q) => q.choices.sort((x, y) => x.cost - y.cost));
 
 const $ = (id) => document.getElementById(id);
 const API = document.querySelector('meta[name=sopial-api]')?.content || (location.hostname === 'localhost' ? '/api/candidature' : '');
