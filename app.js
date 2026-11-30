@@ -379,13 +379,6 @@ document.addEventListener('keydown', (e) => {
 });
 paint();
 
-document.querySelectorAll('#hero-pills button').forEach((b) => b.addEventListener('click', () => {
-  document.querySelectorAll('#hero-pills button').forEach((x) => x.classList.toggle('picked', x === b));
-  choose(QUESTIONS.findIndex((q) => q.id === 'proof'), Number(b.dataset.i));
-  go(QUESTIONS.findIndex((q) => answers[q.id] === undefined));
-  setTimeout(() => $('diagnostic').scrollIntoView({ behavior: 'smooth' }), 250);
-}));
-
 /* ---------- candidature ---------- */
 $('apply').addEventListener('submit', async (e) => {
   e.preventDefault();
