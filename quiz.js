@@ -129,3 +129,6 @@ document.getElementById('notify').addEventListener('submit', (e) => {
   location.href = `mailto:${CONTACT}?subject=${encodeURIComponent('Me prévenir : niveaux 3 et 4')}&body=${encodeURIComponent(`Prévenez-moi à l'ouverture : ${email}`)}`;
   document.getElementById('notify-msg').hidden = false;
 });
+
+const toTop = document.getElementById('to-top');
+addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > innerHeight * 0.8), { passive: true });
