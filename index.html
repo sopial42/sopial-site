@@ -8,7 +8,7 @@
 <meta name="sopial-api" content="">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=1796070975">
+<link rel="stylesheet" href="style.css?v=1796071087">
 </head>
 <body>
 
@@ -47,67 +47,89 @@
     <div class="wrap">
       <p class="eyebrow">Où en êtes-vous ?</p>
       <h2>Choisissez votre situation.</h2>
-      <p class="sub">Laquelle de ces phrases auriez-vous pu dire ?</p>
-      <div class="cols" id="cols">
-        <div class="col" data-track="lancer">
-          <div class="col-head"><span class="zone-k">Lancer</span><span class="zone-t">Vous cherchez vos premiers clients qui paient.</span></div>
-          <div class="problems">
-            <details class="problem" data-metric="proto">
-              <summary><q>J'ai une idée, mais je ne sais pas par où commencer.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> Pas par le code. On met d'abord votre idée face à ceux qui l'achèteront : un discours de cinq minutes, une maquette, une page avec un prix. On vise des précommandes, pas des compliments.</p>
-                <p class="proof-line"><b>La preuve.</b> Nos propres prototypes, construits pour un budget minime jusqu'aux premiers utilisateurs. Krust et Kotai suivent ce chemin en ce moment.</p>
-              </div>
-            </details>
-            <details class="problem" data-metric="scale">
-              <summary><q>J'ai codé mon produit avec l'IA, mais personne ne l'utilise.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> On revient au marché : qui a vraiment le problème, et qu'est-ce qu'il paierait ? Puis on recentre le produit sur cette réponse, en gardant le code qui sert et en laissant le reste.</p>
-                <p class="proof-line"><b>La preuve.</b> Une application vibe-codée mise en production : plus de 30 utilisateurs mensuels en 3 mois.</p>
-              </div>
-            </details>
-            <details class="problem" data-metric="50k">
-              <summary><q>J'ai des utilisateurs, mais l'engagement est trop faible.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> On mesure ce que vos utilisateurs font vraiment, on ne garde que ce qui sert, et on construit la suite à partir de leurs usages, pas de nos intuitions.</p>
-                <p class="proof-line"><b>La preuve.</b> Notre propre produit, mené de zéro à ses premiers utilisateurs : nous mesurons ce qui retient vraiment.</p>
-              </div>
-            </details>
+      <div class="zones" role="group" aria-label="Votre situation">
+        <button type="button" class="zone" data-track="lancer" aria-pressed="false" aria-controls="track-lancer">
+          <span class="zone-k">Lancer</span>
+          <span class="zone-t">Vous cherchez vos premiers clients qui paient.</span>
+          <span class="zone-a" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="zone zone-b" data-track="accelerer" aria-pressed="false" aria-controls="track-accelerer">
+          <span class="zone-k">Accélérer</span>
+          <span class="zone-t">Vous avez des clients, et un cap à passer : garanties, croissance ou levée.</span>
+          <span class="zone-a" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="track-stage" id="track-stage">
+        <div class="track-empty"><p>Choisissez une situation : vos phrases et nos preuves apparaissent ici.</p></div>
+        <div class="track-list" id="track-lancer" data-track="lancer">
+          <div class="tl-col">
+            <p class="tl-k">Laquelle de ces phrases auriez-vous pu dire ?</p>
+            <div class="problems">
+              <details class="problem" data-metric="proto">
+                <summary><q>J'ai une idée, mais je ne sais pas par où commencer.</q></summary>
+                <div class="answer">
+                  <p><b>Ce qu'on fait.</b> Pas par le code. On met d'abord votre idée face à ceux qui l'achèteront : un discours de cinq minutes, une maquette, une page avec un prix. On vise des précommandes, pas des compliments.</p>
+                  <p class="proof-line"><b>La preuve.</b> Nos propres prototypes, construits pour un budget minime jusqu'aux premiers utilisateurs. Krust et Kotai suivent ce chemin en ce moment.</p>
+                </div>
+              </details>
+              <details class="problem" data-metric="scale">
+                <summary><q>J'ai codé mon produit avec l'IA, mais personne ne l'utilise.</q></summary>
+                <div class="answer">
+                  <p><b>Ce qu'on fait.</b> On revient au marché : qui a vraiment le problème, et qu'est-ce qu'il paierait ? Puis on recentre le produit sur cette réponse, en gardant le code qui sert et en laissant le reste.</p>
+                  <p class="proof-line"><b>La preuve.</b> Une application vibe-codée mise en production : plus de 30 utilisateurs mensuels en 3 mois.</p>
+                </div>
+              </details>
+              <details class="problem" data-metric="scale">
+                <summary><q>J'ai des utilisateurs, mais l'engagement est trop faible.</q></summary>
+                <div class="answer">
+                  <p><b>Ce qu'on fait.</b> On mesure ce que vos utilisateurs font vraiment, on ne garde que ce qui sert, et on construit la suite à partir de leurs usages, pas de nos intuitions.</p>
+                  <p class="proof-line"><b>La preuve.</b> Une application vibe-codée mise en production : plus de 30 utilisateurs mensuels en 3 mois. Nous savons ce qui fait revenir.</p>
+                </div>
+              </details>
+            </div>
           </div>
-          <ul class="col-proofs" aria-label="Nos résultats : Lancer">
-            <li data-metric="proto" data-type="lancer"><b>2 prototypes</b><span>menés jusqu'aux premiers utilisateurs pour un budget minime</span></li>
-            <li data-metric="scale" data-type="lancer"><b>1 → 10</b><span>une application vibe-codée mise en production, plus de 30 utilisateurs mensuels en 3 mois</span></li>
-            <li data-metric="50k" data-type="lancer"><b>50 k€</b><span>levés sur notre propre produit, créé de zéro</span></li>
-          </ul>
+          <div class="tl-col">
+            <p class="tl-k">Ce que nous avons déjà fait</p>
+            <ul class="col-proofs">
+              <li data-metric="proto"><b>2 prototypes</b><span>menés jusqu'aux premiers utilisateurs pour un budget minime</span></li>
+              <li data-metric="scale"><b>1 → 10</b><span>une application vibe-codée mise en production, plus de 30 utilisateurs mensuels en 3 mois</span></li>
+            </ul>
+          </div>
         </div>
-        <div class="col col-b" data-track="accelerer">
-          <div class="col-head"><span class="zone-k">Accélérer</span><span class="zone-t">Vous avez des clients, et un cap à passer : garanties, croissance ou levée.</span></div>
-          <div class="problems">
-            <details class="problem" data-metric="">
-              <summary><q>Mon produit grandit, et la technique ne suit plus.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> Stabilité, tests, sécurité : on pose les garde-fous qui permettent de grandir sans casse, et nos agents IA tiennent la cadence avec votre équipe.</p>
-                <p class="proof-line"><b>La preuve.</b> Une application métier passée de 1 à 10, avec nos agents IA et leurs garde-fous.</p>
-              </div>
-            </details>
-            <details class="problem" data-metric="1m">
-              <summary><q>J'ai besoin de passer un cap pour adresser de plus gros clients et des investisseurs.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> Audit de sécurité et de stabilité, mise à niveau, puis réponse à leurs questionnaires. Ce qui était un frein devient un argument.</p>
-                <p class="proof-line"><b>La preuve.</b> Une levée d'un million d'euros accompagnée : nous savons ce que les investisseurs vérifient.</p>
-              </div>
-            </details>
-            <details class="problem" data-metric="1m">
-              <summary><q>Je veux lever des fonds, et je ne sais pas par où commencer.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> L'audit qu'un investisseur fera, mais avant lui. Puis la préparation du dossier, et la mise en relation avec notre réseau.</p>
-                <p class="proof-line"><b>La preuve.</b> Une levée d'un million d'euros accompagnée, et GalaxyGym.</p>
-              </div>
-            </details>
+        <div class="track-list tl-b" id="track-accelerer" data-track="accelerer">
+          <div class="tl-col">
+            <p class="tl-k">Laquelle de ces phrases auriez-vous pu dire ?</p>
+            <div class="problems">
+              <details class="problem" data-metric="50k">
+                <summary><q>Mon produit grandit, et la technique ne suit plus.</q></summary>
+                <div class="answer">
+                  <p><b>Ce qu'on fait.</b> Stabilité, tests, sécurité : on pose les garde-fous qui permettent de grandir sans casse, et nos agents IA tiennent la cadence avec votre équipe.</p>
+                  <p class="proof-line"><b>La preuve.</b> D'un outil no-code interne à un SaaS qui génère des revenus, avec 50 k€ levés.</p>
+                </div>
+              </details>
+              <details class="problem" data-metric="1m">
+                <summary><q>J'ai besoin de passer un cap pour adresser de plus gros clients et des investisseurs.</q></summary>
+                <div class="answer">
+                  <p><b>Ce qu'on fait.</b> Audit de sécurité et de stabilité, mise à niveau, puis réponse à leurs questionnaires. Ce qui était un frein devient un argument.</p>
+                  <p class="proof-line"><b>La preuve.</b> Une levée d'un million d'euros accompagnée : nous savons ce que les investisseurs vérifient.</p>
+                </div>
+              </details>
+              <details class="problem" data-metric="1m">
+                <summary><q>Je veux lever des fonds, et je ne sais pas par où commencer.</q></summary>
+                <div class="answer">
+                  <p><b>Ce qu'on fait.</b> L'audit qu'un investisseur fera, mais avant lui. Puis la préparation du dossier, et la mise en relation avec notre réseau.</p>
+                  <p class="proof-line"><b>La preuve.</b> Une levée d'un million d'euros accompagnée, et GalaxyGym.</p>
+                </div>
+              </details>
+            </div>
           </div>
-          <ul class="col-proofs" aria-label="Nos résultats : Accélérer">
-            <li data-metric="1m" data-type="accelerer"><b>1 M€</b><span>de levée de fonds accompagnée avec notre réseau</span></li>
-          </ul>
+          <div class="tl-col">
+            <p class="tl-k">Ce que nous avons déjà fait</p>
+            <ul class="col-proofs">
+              <li data-metric="50k"><b>50 k€</b><span>levés : d'un outil no-code interne à un SaaS qui génère des revenus</span></li>
+              <li data-metric="1m"><b>1 M€</b><span>de levée de fonds accompagnée avec notre réseau</span></li>
+            </ul>
+          </div>
         </div>
       </div>
       <p class="center"><a class="btn btn-accent" href="#diagnostic">Reprenons la base ↓ <small>14 questions · 5 min</small></a></p>
@@ -254,6 +276,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=1796070975"></script>
+<script src="app.js?v=1796071087"></script>
 </body>
 </html>
