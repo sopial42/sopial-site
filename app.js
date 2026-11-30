@@ -431,27 +431,20 @@ function mailto(p) {
 const zones = [...document.querySelectorAll('.zone')];
 const stage = $('track-stage');
 const lists = [...stage.querySelectorAll('.track-list')];
-let chosenTrack = null;
-function showTrack(peek) {
-  lists.forEach((l) => {
-    l.classList.toggle('on', l.dataset.track === chosenTrack);
-    l.classList.toggle('peek', !chosenTrack && l.dataset.track === peek);
-    l.inert = l.dataset.track !== chosenTrack;
-  });
-  stage.classList.toggle('chosen', !!chosenTrack);
-  stage.classList.toggle('peeking', !chosenTrack && !!peek);
+function pickTrack(track) {
+  zones.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.track === track)));
+  zones[0].parentElement.classList.add('has-choice');
+  lists.forEach((l) => { l.classList.toggle('on', l.dataset.track === track); l.inert = l.dataset.track !== track; });
+  stage.classList.add('chosen');
 }
 zones.forEach((z) => {
-  z.addEventListener('click', () => {
-    chosenTrack = z.dataset.track;
-    zones.forEach((x) => x.setAttribute('aria-pressed', String(x === z)));
-    z.parentElement.classList.add('has-choice');
-    showTrack();
-  });
-  z.addEventListener('pointerenter', () => showTrack(z.dataset.track));
-  z.addEventListener('pointerleave', () => showTrack());
+  z.addEventListener('click', () => pickTrack(z.dataset.track));
+  z.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pickTrack(z.dataset.track); });
 });
-showTrack();
+lists.forEach((l) => { l.inert = true; });
+document.querySelectorAll('.problem').forEach((d) => d.addEventListener('toggle', () => {
+  if (d.open) document.querySelectorAll('.problem[open]').forEach((o) => { if (o !== d) o.open = false; });
+}));
 
 const toTop = $('to-top');
 addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > innerHeight * 0.8), { passive: true });
