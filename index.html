@@ -8,7 +8,7 @@
 <meta name="sopial-api" content="">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=1796072031">
+<link rel="stylesheet" href="style.css?v=1796072416">
 </head>
 <body>
 
@@ -48,47 +48,33 @@
       <p class="eyebrow">Où en êtes-vous ?</p>
       <h2>Choisissez votre situation.</h2>
       <p class="sub">Laquelle de ces phrases auriez-vous pu dire ?</p>
-      <div class="track-list on" id="track-lancer" data-track="lancer">
-        <div class="tl-col">
-                    <div class="problems">
-            <details class="problem" data-metric="proto">
-              <summary><q>J'ai une idée, mais je ne sais pas par où commencer.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> Pas par le code. On met d'abord votre idée face à ceux qui l'achèteront : un discours de cinq minutes, une maquette, une page avec un prix. On vise des précommandes, pas des compliments.</p>
-                <p class="proof-line"><b>La preuve.</b> Nos propres prototypes, construits pour un budget minime jusqu'aux premiers utilisateurs. Krust et Kotai suivent ce chemin en ce moment.</p>
-              </div>
-            </details>
-            <details class="problem" data-metric="scale">
-              <summary><q>J'ai codé mon produit avec l'IA, mais personne ne l'utilise.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> On revient au marché : qui a vraiment le problème, et qu'est-ce qu'il paierait ? Puis on recentre le produit sur cette réponse, en gardant le code qui sert et en laissant le reste.</p>
-                <p class="proof-line"><b>La preuve.</b> Une application vibe-codée mise en production : plus de 30 utilisateurs mensuels en 3 mois.</p>
-              </div>
-            </details>
-            <details class="problem" data-metric="scale">
-              <summary><q>J'ai des utilisateurs, mais l'engagement est trop faible.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> On mesure ce que vos utilisateurs font vraiment, on ne garde que ce qui sert, et on construit la suite à partir de leurs usages, pas de nos intuitions.</p>
-                <p class="proof-line"><b>La preuve.</b> Une application vibe-codée mise en production : plus de 30 utilisateurs mensuels en 3 mois. Nous savons ce qui fait revenir.</p>
-              </div>
-            </details>
-            <details class="problem" data-metric="100k">
-              <summary><q>J'ai un prototype et des investisseurs, mais je ne sais pas par où commencer.</q></summary>
-              <div class="answer">
-                <p><b>Ce qu'on fait.</b> On commence par ce que vos investisseurs veulent voir : des utilisateurs qui reviennent. On cadre le prototype, on le met en production avec nos agents et leurs garde-fous, et on mesure chaque semaine.</p>
-                <p class="proof-line"><b>La preuve.</b> Une application vibe-codée transformée en entreprise : 100 k€ injectés, 30 utilisateurs mensuels en 6 mois.</p>
-              </div>
-            </details>
+      <div class="track-list on sit-grid" id="track-lancer" data-track="lancer">
+        <p class="tl-k">Votre situation</p>
+        <p class="tl-k">Ce que nous avons déjà fait</p>
+        <details class="problem" data-metric="proto">
+          <summary><q>J'ai une idée, mais je ne sais pas par où commencer.</q></summary>
+          <div class="answer">
+            <p><b>Ce qu'on fait.</b> Pas par le code. On met d'abord votre idée face à ceux qui l'achèteront : un discours de cinq minutes, une maquette, une page avec un prix. On vise des précommandes, pas des compliments.</p>
+            <p class="proof-line"><b>La preuve.</b> Nos propres prototypes, construits pour un budget minime jusqu'aux premiers utilisateurs. Krust et Kotai suivent ce chemin en ce moment.</p>
           </div>
-        </div>
-        <div class="tl-col">
-          <p class="tl-k">Ce que nous avons déjà fait</p>
-          <ul class="col-proofs">
-            <li data-metric="proto"><b>2 prototypes</b><span>menés jusqu'aux premiers utilisateurs pour un budget minime</span></li>
-            <li data-metric="scale"><b>1 → 10</b><span>une application vibe-codée mise en production, plus de 30 utilisateurs mensuels en 3 mois</span></li>
-            <li data-metric="100k"><b>100 k€</b><span>injectés pour transformer une application vibe-codée en entreprise, 30 utilisateurs mensuels en 6 mois</span></li>
-          </ul>
-        </div>
+            </details>
+        <div class="pcard" data-metric="proto"><b>2 prototypes</b><span>menés jusqu'aux premiers utilisateurs pour un budget minime</span></div>
+        <details class="problem" data-metric="scale">
+          <summary><q>J'ai codé mon produit avec l'IA, mais personne ne l'utilise.</q></summary>
+          <div class="answer">
+            <p><b>Ce qu'on fait.</b> On revient au marché : qui a vraiment le problème, et qu'est-ce qu'il paierait ? Puis on recentre le produit sur cette réponse, en gardant le code qui sert et en laissant le reste.</p>
+            <p class="proof-line"><b>La preuve.</b> Une application vibe-codée mise en production : plus de 30 utilisateurs mensuels en 3 mois.</p>
+          </div>
+            </details>
+        <div class="pcard" data-metric="scale"><b>1 → 10</b><span>une application vibe-codée mise en production, plus de 30 utilisateurs mensuels en 3 mois</span></div>
+        <details class="problem" data-metric="100k">
+          <summary><q>J'ai un prototype et des investisseurs, mais je ne sais pas par où commencer.</q></summary>
+          <div class="answer">
+            <p><b>Ce qu'on fait.</b> On commence par ce que vos investisseurs veulent voir : des utilisateurs qui reviennent. On cadre le prototype, on le met en production avec nos agents et leurs garde-fous, et on mesure chaque semaine.</p>
+            <p class="proof-line"><b>La preuve.</b> Une application vibe-codée transformée en entreprise : 100 k€ injectés, 30 utilisateurs mensuels en 6 mois.</p>
+          </div>
+            </details>
+        <div class="pcard" data-metric="100k"><b>100 k€</b><span>injectés pour transformer une application vibe-codée en entreprise, 30 utilisateurs mensuels en 6 mois</span></div>
       </div>
       <p class="center"><a class="btn btn-accent" href="#diagnostic">Reprenons la base ↓ <small>14 questions · 5 min</small></a></p>
     </div>
@@ -220,6 +206,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=1796072031"></script>
+<script src="app.js?v=1796072416"></script>
 </body>
 </html>

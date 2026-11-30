@@ -426,7 +426,7 @@ function mailto(p) {
 const lists = [...document.querySelectorAll('#problemes .track-list')];
 function lightMetric(list, m) {
   list.classList.toggle('lit', !!m);
-  list.querySelectorAll('.col-proofs li').forEach((li) => li.classList.toggle('hl', li.dataset.metric === m));
+  list.querySelectorAll('.pcard').forEach((p) => p.classList.toggle('hl', p.dataset.metric === m));
 }
 const openMetric = (list) => list.querySelector('.problem[open]')?.dataset.metric ?? null;
 lists.forEach((l) => {

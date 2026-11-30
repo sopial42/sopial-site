@@ -336,3 +336,18 @@ h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; line-height: 
 }
 .programs.one { grid-template-columns: 1fr; max-width: 760px; }
 #problemes .track-list { visibility: visible; opacity: 1; transform: none; }
+
+/* ---------- situation : une phrase en face de sa preuve ---------- */
+.sit-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px 20px; align-items: stretch; }
+.sit-grid .tl-k { margin: 0; }
+.sit-grid .problem { align-self: stretch; }
+.pcard { display: flex; flex-direction: column; justify-content: flex-start; padding: 20px; border-radius: 14px; background: #fff; border: 1.5px solid var(--line); color: var(--z); transition: opacity .25s, border-color .25s, box-shadow .25s; }
+.pcard b { font-size: 1.7rem; letter-spacing: -0.03em; line-height: 1.1; }
+.pcard span { color: var(--muted); font-size: .92rem; line-height: 1.45; margin-top: 2px; }
+.track-list.lit .pcard { opacity: .35; }
+.track-list.lit .pcard.hl { opacity: 1; border-color: var(--z); box-shadow: 0 16px 36px -22px rgba(16, 18, 22, .4); }
+@media (max-width: 760px) {
+  .sit-grid { grid-template-columns: 1fr; }
+  .sit-grid .tl-k:nth-child(2) { display: none; }
+  .pcard { margin-bottom: 10px; }
+}
