@@ -132,3 +132,8 @@ document.getElementById('notify').addEventListener('submit', (e) => {
 
 const toTop = document.getElementById('to-top');
 addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > innerHeight * 0.8), { passive: true });
+
+document.querySelectorAll('.fold').forEach((d) => d.addEventListener('click', (e) => {
+  if (e.target.closest('summary, a')) return;
+  d.open = !d.open;
+}));
