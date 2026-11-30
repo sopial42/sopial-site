@@ -6,7 +6,7 @@
 <title>Sopial — Confrontez-vous, vraiment !</title>
 <meta name="description" content="On sait coder vite. Alors on ne code pas tout de suite. Sopial accompagne les fondateurs de l'idée à la levée.">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=1796055581">
+<link rel="stylesheet" href="style.css?v=1796057284">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -63,40 +63,6 @@
         <li>vous êtes prêt à vous entourer, à vous challenger et à vous donner les moyens de passer à l'étape suivante.</li>
       </ul>
       <p>Beaucoup de projets prometteurs calent parce qu'on en fait trop, trop vite. Nous faisons les choses dans l'ordre, et c'est pour ça que l'on atteindra vos objectifs.</p>
-    </div>
-  </section>
-
-  <section id="jamais-plus" class="screen" data-alt="1500">
-    <p class="level-tag">BONUS STAGE</p>
-    <h2 class="pixel-title">CE QU'ON A FAIT…<br>ET QU'ON NE<br>REFERA PLUS</h2>
-    <div class="card">
-      <p>Avec l'IA, on peut coder une fonctionnalité par jour. On l'a fait : des centaines de boutons en quelques semaines. Puis on a mesuré.</p>
-    </div>
-    <div class="compare card" id="compare">
-      <div class="pane before" aria-label="Avant : un écran surchargé">
-        <div class="appbar"><span>MonApp v12</span><span class="dots">● ● ●</span></div>
-        <div class="feature-grid" id="feature-grid"></div>
-      </div>
-      <div class="pane after" aria-label="Après : un écran centré sur l'essentiel">
-        <div class="appbar"><span>MonApp</span><span class="dots">● ● ●</span></div>
-        <div class="after-body">
-          <p class="after-title">Bonjour Claire 👋</p>
-          <button type="button" class="big-action">Nouveau dossier</button>
-          <button type="button" class="big-action alt">Mes dossiers</button>
-          <button type="button" class="big-action alt">Partager</button>
-        </div>
-      </div>
-      <span class="tag tag-before">AVANT</span><span class="tag tag-after">APRÈS</span>
-      <input type="range" min="0" max="100" value="55" id="compare-range" aria-label="Glisser pour comparer avant et après">
-      <div class="handle" aria-hidden="true"></div>
-    </div>
-    <div class="compare-controls">
-      <button type="button" class="btn" id="heatmap-btn" aria-pressed="false">AFFICHER L'USAGE RÉEL</button>
-      <p class="usage-stats" id="usage-stats" aria-live="polite"></p>
-    </div>
-    <div class="card">
-      <p class="rule">Aujourd'hui, on mesure d'abord, et on ne garde que ce que vos utilisateurs utilisent.</p>
-      <p class="small">Illustration inspirée de cas réels.</p>
     </div>
   </section>
 
@@ -202,6 +168,43 @@
     </form>
     <p class="small center">Rien ne quitte votre écran tant que vous n'envoyez pas. Aucun cookie, aucun traceur.</p>
   </section>
+  <section id="jamais-plus" class="screen" data-alt="16000">
+    <p class="level-tag">BONUS STAGE · CAS PRATIQUES</p>
+    <h2 class="pixel-title">CE QU'ON A FAIT…<br>ET QU'ON NE<br>REFERA PLUS</h2>
+    <p class="case-title">CAS N°1 · 200 BOUTONS, 3 UTILISÉS</p>
+    <div class="card case">
+      <p><span class="case-tag">LE CONTEXTE</span>Un produit métier, une équipe pressée, et l'IA qui permet de coder une fonctionnalité par jour.</p>
+      <p><span class="case-tag">CE QU'ON A FAIT</span>Des centaines de boutons en quelques semaines, sans vérifier qui s'en servait.</p>
+      <p><span class="case-tag">CE QU'ON A MESURÉ</span>Glissez le curseur, puis affichez l'usage réel.</p>
+    </div>
+    <div class="compare card" id="compare">
+      <div class="pane before" aria-label="Avant : un écran surchargé">
+        <div class="appbar"><span>MonApp v12</span><span class="dots">● ● ●</span></div>
+        <div class="feature-grid" id="feature-grid"></div>
+      </div>
+      <div class="pane after" aria-label="Après : un écran centré sur l'essentiel">
+        <div class="appbar"><span>MonApp</span><span class="dots">● ● ●</span></div>
+        <div class="after-body">
+          <p class="after-title">Bonjour Claire 👋</p>
+          <button type="button" class="big-action">Nouveau dossier</button>
+          <button type="button" class="big-action alt">Mes dossiers</button>
+          <button type="button" class="big-action alt">Partager</button>
+        </div>
+      </div>
+      <span class="tag tag-before">AVANT</span><span class="tag tag-after">APRÈS</span>
+      <input type="range" min="0" max="100" value="55" id="compare-range" aria-label="Glisser pour comparer avant et après">
+      <div class="handle" aria-hidden="true"></div>
+    </div>
+    <div class="compare-controls">
+      <button type="button" class="btn" id="heatmap-btn" aria-pressed="false">AFFICHER L'USAGE RÉEL</button>
+      <p class="usage-stats" id="usage-stats" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <p><span class="case-tag">LA LEÇON</span><b>Aujourd'hui, on mesure d'abord, et on ne garde que ce que vos utilisateurs utilisent.</b></p>
+      <p class="small">Illustration inspirée de cas réels.</p>
+    </div>
+  </section>
+
 </main>
 
 <a href="#top" class="to-top" id="to-top" aria-label="Revenir en haut de la page">▲<span>TOP</span></a>
@@ -211,8 +214,8 @@
 </footer>
 
 
-<script src="quiz.js?v=1796055581"></script>
-<script src="compare.js?v=1796055581"></script>
-<script type="module" src="sky.js?v=1796055581"></script>
+<script src="quiz.js?v=1796057284"></script>
+<script src="compare.js?v=1796057284"></script>
+<script type="module" src="sky.js?v=1796057284"></script>
 </body>
 </html>
