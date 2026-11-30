@@ -76,7 +76,7 @@ if (renderer) {
     g.position.set(x, y, -22);
     scene.add(g);
   }
-  [[30, -26], [70, 24], [120, -26], [160, 24]].forEach(([y, x]) => { makePipe(x, y - 4, true); makePipe(x, y + 6, false); });
+  [[40, -36], [80, 36], [125, -36], [165, 36]].forEach(([y, x]) => { makePipe(x, y - 4, true); makePipe(x, y + 6, false); });
 
   // Oiseau voxel
   const bird = new THREE.Group();
@@ -88,7 +88,45 @@ if (renderer) {
   const wing = box(1, 0.6, 1.7, 0xf2c230); wing.position.set(-0.5, -0.1, 0);
   bird.add(body, belly, eye, pupil, beak, wing);
   bird.rotation.y = -0.35;
+  const hitbox = new THREE.Mesh(new THREE.SphereGeometry(2.4, 8, 8), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+  bird.add(hitbox);
   scene.add(bird);
+
+  // Clic sur l'oiseau : sursaut + plumes
+  const raycaster = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  const featherGeo = new THREE.BoxGeometry(0.9, 0.16, 0.45);
+  const featherColors = [0xffd84a, 0xfff1a8, 0xffffff, 0xf2c230];
+  const feathers = [];
+  let twitch = 0, hop = 0;
+  const blocked = (el) => el.closest('a, button, input, textarea, label, summary, details, form, .card, .level-tile');
+  function onBird(e) {
+    ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    raycaster.setFromCamera(ndc, camera);
+    return raycaster.intersectObject(bird, true).length > 0;
+  }
+  function poke() {
+    twitch = 0.6;
+    hop = 3.5;
+    const n = 6 + Math.floor(Math.random() * 5);
+    for (let i = 0; i < n; i++) {
+      const mat = new THREE.MeshLambertMaterial({ color: featherColors[i % featherColors.length], transparent: true });
+      const f = new THREE.Mesh(featherGeo, mat);
+      f.position.copy(bird.position).add(new THREE.Vector3((Math.random() - 0.5) * 1.5, (Math.random() - 0.5) * 1.2, 0.5));
+      f.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+      f.userData = {
+        vel: new THREE.Vector3((Math.random() - 0.5) * 7, 2 + Math.random() * 4, (Math.random() - 0.2) * 3),
+        spin: new THREE.Vector3(Math.random() * 6, Math.random() * 6, Math.random() * 6),
+        life: 1.6 + Math.random() * 0.8, phase: Math.random() * 6,
+      };
+      scene.add(f);
+      feathers.push(f);
+    }
+  }
+  addEventListener('pointerdown', (e) => { if (!blocked(e.target) && onBird(e)) poke(); });
+  addEventListener('pointermove', (e) => {
+    document.documentElement.style.cursor = !blocked(e.target) && onBird(e) ? 'pointer' : '';
+  }, { passive: true });
 
   let camY = 0;
 
@@ -96,7 +134,7 @@ if (renderer) {
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
-    bird.position.x = innerWidth < 640 ? -6 : -16;
+    bird.position.x = innerWidth < 640 ? -5 : -13;
   }
   addEventListener('resize', resize);
   resize();
@@ -112,12 +150,28 @@ if (renderer) {
         c.position.x += c.userData.speed * dt;
         if (c.position.x > 65) c.position.x = -65;
       }
-      wing.rotation.z = Math.sin(t * 12) * 0.6;
+      wing.rotation.z = Math.sin(t * (twitch > 0 ? 40 : 12)) * (twitch > 0 ? 1.1 : 0.6);
     }
+    for (let i = feathers.length - 1; i >= 0; i--) {
+      const f = feathers[i], u = f.userData;
+      u.life -= dt;
+      u.vel.y -= 5 * dt;
+      u.vel.y = Math.max(u.vel.y, -2.2);
+      u.vel.x *= 0.985;
+      f.position.addScaledVector(u.vel, dt);
+      f.position.x += Math.sin(t * 5 + u.phase) * 1.2 * dt;
+      f.rotation.x += u.spin.x * dt; f.rotation.y += u.spin.y * dt; f.rotation.z += u.spin.z * dt;
+      f.material.opacity = Math.min(1, u.life);
+      if (u.life <= 0) { scene.remove(f); f.material.dispose(); feathers.splice(i, 1); }
+    }
+    twitch = Math.max(0, twitch - dt);
+    hop = Math.max(0, hop - dt * 9);
     const climbing = targetY - camY;
-    bird.position.y = camY - 4 + (reduced ? 0 : Math.sin(t * 2.2) * 0.8);
+    bird.position.y = camY - 4 + (reduced ? 0 : Math.sin(t * 2.2) * 0.8) + hop * 0.5;
     bird.position.z = 8;
-    bird.rotation.z = THREE.MathUtils.clamp(climbing * 0.08, -0.4, 0.5);
+    const shake = reduced ? 0 : Math.sin(t * 55) * 0.5 * twitch;
+    bird.rotation.z = THREE.MathUtils.clamp(climbing * 0.08, -0.4, 0.5) + shake;
+    bird.scale.set(1 + 0.25 * twitch, 1 - 0.25 * twitch, 1);
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
