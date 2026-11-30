@@ -8,7 +8,7 @@
 <meta name="sopial-api" content="">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=1796069671">
+<link rel="stylesheet" href="style.css?v=1796069786">
 </head>
 <body>
 
@@ -65,25 +65,32 @@
         <div class="track-list" id="track-lancer" data-track="lancer">
           <p class="track-q">Laquelle de ces phrases auriez-vous pu dire ?</p>
           <div class="problems">
-            <details class="problem">
+            <details class="problem" data-metric="proto">
               <summary><q>J'ai une idée, mais je ne sais pas par où commencer.</q></summary>
               <div class="answer">
                 <p><b>Ce qu'on fait.</b> Pas par le code. On met d'abord votre idée face à ceux qui l'achèteront : un discours de cinq minutes, une maquette, une page avec un prix. On vise des précommandes, pas des compliments.</p>
                 <p class="proof-line"><b>La preuve.</b> Nos propres prototypes, construits pour un budget minime jusqu'aux premiers utilisateurs. Krust et Kotai suivent ce chemin en ce moment.</p>
               </div>
             </details>
-            <details class="problem">
+            <details class="problem" data-metric="50k">
+              <summary><q>Je n'ai pas d'associé technique.</q></summary>
+              <div class="answer">
+                <p><b>Ce qu'on fait.</b> Vous n'en avez pas besoin pour commencer. Nous cadrons avec vous ce qu'il faut construire, puis nos agents IA le réalisent, avec leurs garde-fous, sous votre contrôle.</p>
+                <p class="proof-line"><b>La preuve.</b> Notre propre produit, créé de zéro jusqu'à ses premiers utilisateurs et 50 k€ levés.</p>
+              </div>
+            </details>
+            <details class="problem" data-metric="proto">
               <summary><q>J'ai codé mon produit avec l'IA, mais personne ne l'utilise.</q></summary>
               <div class="answer">
                 <p><b>Ce qu'on fait.</b> On revient au marché : qui a vraiment le problème, et qu'est-ce qu'il paierait ? Puis on recentre le produit sur cette réponse, en gardant le code qui sert et en laissant le reste.</p>
-                <p class="proof-line"><b>La preuve.</b> Une application métier passée de 1 à 10, construite avec nos agents IA et leurs garde-fous.</p>
+                <p class="proof-line"><b>La preuve.</b> Nos prototypes : confrontés au marché avant d'être codés, menés jusqu'aux premiers utilisateurs.</p>
               </div>
             </details>
-            <details class="problem">
+            <details class="problem" data-metric="scale">
               <summary><q>J'ai des utilisateurs, mais l'engagement est trop faible.</q></summary>
               <div class="answer">
                 <p><b>Ce qu'on fait.</b> On mesure ce que vos utilisateurs font vraiment, on ne garde que ce qui sert, et on construit la suite à partir de leurs usages, pas de nos intuitions.</p>
-                <p class="proof-line"><b>La preuve.</b> <a href="#cas">Notre cas pratique : 200 boutons, 3 utilisés.</a></p>
+                <p class="proof-line"><b>La preuve.</b> Une application métier passée de 1 à 10. <a href="#cas">Et notre cas pratique : 200 boutons, 3 utilisés.</a></p>
               </div>
             </details>
           </div>
@@ -91,42 +98,45 @@
         <div class="track-list" id="track-accelerer" data-track="accelerer">
           <p class="track-q">Laquelle de ces phrases auriez-vous pu dire ?</p>
           <div class="problems">
-            <details class="problem">
+            <details class="problem" data-metric="scale">
               <summary><q>Mon produit marche, mais je ne trouve pas de nouveaux clients.</q></summary>
               <div class="answer">
                 <p><b>Ce qu'on fait.</b> Un canal d'acquisition à la fois, mesuré. On garde ce qui ramène des clients qui paient, on coupe le reste.</p>
-                <p class="proof-line"><b>La preuve.</b> crrsp, accompagné sur cette étape.</p>
+                <p class="proof-line"><b>La preuve.</b> Une application métier passée de 1 à 10 ; crrsp, accompagné sur cette étape.</p>
               </div>
             </details>
-            <details class="problem">
-              <summary><q>Je veux lever des fonds, et je ne sais pas par où commencer.</q></summary>
+            <details class="problem" data-metric="scale">
+              <summary><q>Mon produit grandit, et la technique ne suit plus.</q></summary>
               <div class="answer">
-                <p><b>Ce qu'on fait.</b> L'audit qu'un investisseur fera, mais avant lui. Puis la préparation du dossier, et la mise en relation avec notre réseau.</p>
-                <p class="proof-line"><b>La preuve.</b> Une levée d'un million d'euros accompagnée, GalaxyGym, et notre propre levée de 50 k€.</p>
+                <p><b>Ce qu'on fait.</b> Stabilité, tests, sécurité : on pose les garde-fous qui permettent de grandir sans casse, et nos agents IA tiennent la cadence avec votre équipe.</p>
+                <p class="proof-line"><b>La preuve.</b> Une application métier passée de 1 à 10, avec nos agents IA et leurs garde-fous.</p>
               </div>
             </details>
-            <details class="problem">
+            <details class="problem" data-metric="50k">
               <summary><q>J'ai besoin de passer un cap pour adresser de plus gros clients et des investisseurs.</q></summary>
               <div class="answer">
                 <p><b>Ce qu'on fait.</b> Audit de sécurité et de stabilité, mise à niveau, puis réponse à leurs questionnaires. Ce qui était un frein devient un argument.</p>
-                <p class="proof-line"><b>La preuve.</b> La sécurité est l'une de nos spécialités : nos propres produits passent par les mêmes garde-fous.</p>
+                <p class="proof-line"><b>La preuve.</b> Notre propre produit, mené jusqu'à 50 k€ levés : nous savons ce que les investisseurs vérifient.</p>
+              </div>
+            </details>
+            <details class="problem" data-metric="1m">
+              <summary><q>Je veux lever des fonds, et je ne sais pas par où commencer.</q></summary>
+              <div class="answer">
+                <p><b>Ce qu'on fait.</b> L'audit qu'un investisseur fera, mais avant lui. Puis la préparation du dossier, et la mise en relation avec notre réseau.</p>
+                <p class="proof-line"><b>La preuve.</b> Une levée d'un million d'euros accompagnée, et GalaxyGym.</p>
               </div>
             </details>
           </div>
         </div>
       </div>
-      <p class="center"><a class="btn btn-accent" href="#diagnostic">Faire le diagnostic <small>5 min · estimation immédiate</small></a></p>
-    </div>
-  </section>
-
-  <section class="proof-band">
-    <div class="wrap">
-      <ul class="proofs" aria-label="Nos résultats">
-        <li><b>2 prototypes</b><span>menés jusqu'aux premiers utilisateurs pour un budget minime</span></li>
-        <li><b>1 → 10</b><span>une application métier mise à l'échelle</span></li>
-        <li><b>50 k€</b><span>levés sur notre propre produit, créé de zéro</span></li>
-        <li><b>1 M€</b><span>de levée de fonds accompagnée avec notre réseau</span></li>
+      <p class="proofs-k">Ce que nous avons déjà fait</p>
+      <ul class="proofs" id="proofs" aria-label="Nos résultats">
+        <li data-metric="proto"><b>2 prototypes</b><span>menés jusqu'aux premiers utilisateurs pour un budget minime</span></li>
+        <li data-metric="scale"><b>1 → 10</b><span>une application métier mise à l'échelle</span></li>
+        <li data-metric="50k"><b>50 k€</b><span>levés sur notre propre produit, créé de zéro</span></li>
+        <li data-metric="1m"><b>1 M€</b><span>de levée de fonds accompagnée avec notre réseau</span></li>
       </ul>
+      <p class="center"><a class="btn btn-accent" href="#diagnostic">Reprenons la base ↓ <small>14 questions · 5 min</small></a></p>
     </div>
   </section>
 
@@ -136,7 +146,7 @@
         <div class="diag-main">
           <div class="diag-head">
           <p class="eyebrow">Diagnostic · 14 questions · 5 minutes</p>
-          <h2>Où en est vraiment<br>votre projet ?</h2>
+          <h2>Reprenons la base.</h2>
           <p class="sub">Votre histoire, votre différence, vos preuves, votre produit, puis vos moyens. Chaque réponse fait bouger notre lecture, votre profil et le prix de l'accompagnement : vous voyez son effet avant de cliquer. Changez d'avis autant que vous voulez : chaque question se rejoue.</p>
           </div>
           <nav class="chips" id="chips" aria-label="Questions"></nav>
@@ -306,7 +316,7 @@
   </div>
 </footer>
 
-<script src="compare.js?v=1796069671"></script>
-<script src="app.js?v=1796069671"></script>
+<script src="compare.js?v=1796069786"></script>
+<script src="app.js?v=1796069786"></script>
 </body>
 </html>

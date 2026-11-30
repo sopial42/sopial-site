@@ -436,15 +436,27 @@ function pickTrack(track) {
   zones[0].parentElement.classList.add('has-choice');
   lists.forEach((l) => { l.classList.toggle('on', l.dataset.track === track); l.inert = l.dataset.track !== track; });
   stage.classList.add('chosen');
+  lightMetric(openMetric());
 }
 zones.forEach((z) => {
   z.addEventListener('click', () => pickTrack(z.dataset.track));
   z.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pickTrack(z.dataset.track); });
 });
 lists.forEach((l) => { l.inert = true; });
-document.querySelectorAll('.problem').forEach((d) => d.addEventListener('toggle', () => {
-  if (d.open) document.querySelectorAll('.problem[open]').forEach((o) => { if (o !== d) o.open = false; });
-}));
+const proofs = $('proofs');
+function lightMetric(m) {
+  proofs.classList.toggle('lit', !!m);
+  proofs.querySelectorAll('li').forEach((li) => li.classList.toggle('hl', li.dataset.metric === m));
+}
+const openMetric = () => document.querySelector('.track-list.on .problem[open]')?.dataset.metric ?? null;
+document.querySelectorAll('.problem').forEach((d) => {
+  d.addEventListener('toggle', () => {
+    if (d.open) document.querySelectorAll('.problem[open]').forEach((o) => { if (o !== d) o.open = false; });
+    lightMetric(openMetric());
+  });
+  d.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') lightMetric(d.dataset.metric); });
+  d.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') lightMetric(openMetric()); });
+});
 
 const toTop = $('to-top');
 addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > innerHeight * 0.8), { passive: true });

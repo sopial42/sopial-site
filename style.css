@@ -318,7 +318,7 @@ h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; line-height: 
 .zone[aria-pressed=true] .zone-a { background: var(--z); color: #fff; transform: rotate(90deg); }
 .zones.has-choice .zone[aria-pressed=false] { opacity: .55; }
 .zones.has-choice .zone[aria-pressed=false]:hover { opacity: 1; }
-.track-stage { display: grid; margin-bottom: 40px; }
+.track-stage { display: grid; margin-bottom: 36px; }
 .track-stage > * { grid-area: 1 / 1; }
 .track-empty { display: grid; place-items: center; border: 1.5px dashed var(--line); border-radius: 18px; color: var(--muted); text-align: center; padding: 24px; transition: opacity .2s; }
 .track-empty p { margin: 0; }
@@ -326,10 +326,22 @@ h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; line-height: 
 .track-list.on { visibility: visible; opacity: 1; transform: none; transition: opacity .25s, transform .25s; }
 .track-stage.chosen .track-empty { opacity: 0; }
 .track-q { margin: 0 0 12px; font-weight: 600; color: var(--muted); }
-.problems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: start; }
+.problems { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
 @media (max-width: 560px) {
   .zone { padding: 22px 60px 22px 22px; }
 }
 @media (max-width: 860px) {
   .zones, .problems { grid-template-columns: 1fr; }
 }
+
+.proofs-k { margin: 0 0 12px; font-weight: 600; color: var(--muted); }
+#proofs { gap: 12px; margin-bottom: 40px; }
+#proofs li { padding: 18px 18px; border-radius: 14px; background: #fff; border: 1.5px solid var(--line); transition: opacity .25s, border-color .25s, box-shadow .25s, transform .25s; }
+#proofs.lit li { opacity: .35; }
+#proofs.lit li.hl { opacity: 1; border-color: currentColor; transform: translateY(-3px); box-shadow: 0 16px 36px -22px rgba(16, 18, 22, .4); }
+#proofs li:nth-child(1) { color: var(--c1); }
+#proofs li:nth-child(2) { color: var(--c2); }
+#proofs li:nth-child(3) { color: var(--c3); }
+#proofs li:nth-child(4) { color: #c27803; }
+#proofs li span { color: var(--muted); }
+.problem.hl-src { border-color: var(--ink); }
