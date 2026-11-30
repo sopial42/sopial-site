@@ -112,11 +112,10 @@ function compute(ans) {
   const c = (id) => choiceOf(ans, id);
   const proof = c('proof');
   const product = c('product');
-  const paying = product?.stage === 3 || (proof?.proof === 4 && product?.stage >= 2);
   const parts = Object.fromEntries(CATS.map((k) => [k.id, 0]));
   for (const q of QUESTIONS) {
     const ch = c(q.id);
-    if (ch) parts[q.cat] += q.id === 'proof' && paying ? 1000 : ch.cost;
+    if (ch) parts[q.cat] += ch.cost;
   }
   parts.socle = BASE_MONTHLY * months;
   const total = Object.values(parts).reduce((a, b) => a + b, 0);
@@ -131,15 +130,13 @@ function compute(ans) {
 
   let next = 'Répondez aux questions : il s’affiche ici.';
   if (proof && product) {
-    if (paying) next = c('goal')?.label === 'Lever des fonds'
-      ? "Un audit investisseur : voir votre projet comme le verra la personne qui signe le chèque."
-      : 'Un audit de sécurité et de stabilité, puis un premier canal d’acquisition mesuré.';
+    if (product.stage === 3) next = 'Mesurer ce que vos clients utilisent vraiment, et construire la suite à partir de leurs usages.';
     else if (product.stage >= 2) next = 'Mesurer ce que vos utilisateurs utilisent vraiment, puis leur demander de payer.';
     else if (proof.proof >= 3 && ['Je ne sais pas', "Oui, et c'est encore flou"].includes(c('partners')?.label)) next = 'Clarifier le partenaire ou la certification qui conditionne votre lancement : délais, coût, interlocuteur.';
     else if (proof.proof <= 2) next = 'Cette semaine : une page avec un prix, envoyée à 20 inconnus de votre cible.';
     else next = 'Transformer ces démos en précommandes : une offre, un prix, une date.';
   }
-  return { parts, total, values, paying, program: paying ? 'Accélérer' : 'Lancer', next, proof: proof?.proof ?? null };
+  return { parts, total, values, next, proof: proof?.proof ?? null };
 }
 
 /* ---------- questions : toutes rendues d'avance, empilées, pour une hauteur fixe ---------- */
@@ -277,9 +274,6 @@ function paint() {
   const last = idx === QUESTIONS.length - 1;
   $('next').textContent = last ? (answered === QUESTIONS.length ? 'Envoyer ma candidature ↓' : `Il reste ${QUESTIONS.length - answered} question${QUESTIONS.length - answered > 1 ? 's' : ''}`) : 'Suivante →';
 
-  $('prog').textContent = d.program;
-  $('prog').className = `tag ${d.paying ? 'tag-b' : ''}`;
-  $('mini-prog').textContent = d.program;
   animatePrice(monthly(d.total));
   $('mini-price').textContent = `${euros(monthly(d.total))}/mois`;
   $('total').textContent = `Soit ${euros(d.total)} au total, sur ${months} mois.`;
@@ -297,7 +291,7 @@ function paint() {
   ghost.classList.toggle('on', !!pv && pv.total !== d.total);
   [...legend.children].forEach((li) => {
     const c = CATS.find((k) => k.id === li.dataset.cat);
-    li.querySelector('.lg-l').textContent = c.id === 'base' ? (d.paying ? 'Plan de croissance mesuré' : 'Confrontation au marché') : c.label;
+    li.querySelector('.lg-l').textContent = c.id === 'base' ? 'Confrontation au marché' : c.label;
     const v = d.parts[c.id];
     const pvv = pv?.parts[c.id];
     li.querySelector('.lg-v').textContent = pv && pvv !== v ? `${euros(v)} → ${euros(pvv)}` : euros(v);
@@ -398,7 +392,7 @@ $('apply').addEventListener('submit', async (e) => {
   const d = compute(answers);
   const payload = {
     contact: { nom: f.get('nom'), email: f.get('email'), projet: f.get('projet'), pitch: f.get('pitch') },
-    diagnostic: { programme: d.program, preuve: LADDER[d.proof], prochainPas: d.next, total: d.total, mois: months, mensuel: monthly(d.total), detail: d.parts, profil: Object.fromEntries(AXES.map((a, i) => [a, Math.round(d.values[i])])) },
+    diagnostic: { preuve: LADDER[d.proof], prochainPas: d.next, total: d.total, mois: months, mensuel: monthly(d.total), detail: d.parts, profil: Object.fromEntries(AXES.map((a, i) => [a, Math.round(d.values[i])])) },
     reponses: QUESTIONS.map((q) => ({ question: q.title, reponse: choiceOf(answers, q.id)?.label ?? null })),
   };
   btn.disabled = true;
@@ -423,32 +417,19 @@ function mailto(p) {
   const d = p.diagnostic;
   const body = [
     `Nom : ${p.contact.nom}`, `Email : ${p.contact.email}`, `Projet : ${p.contact.projet}`, `En une phrase : ${p.contact.pitch}`, '',
-    `Programme : ${d.programme} · preuve : ${d.preuve}`, `Estimation : ${d.mensuel} €/mois sur ${d.mois} mois (${d.total} € au total)`, `Prochain pas : ${d.prochainPas}`, '',
+    `Preuve : ${d.preuve}`, `Estimation : ${d.mensuel} €/mois sur ${d.mois} mois (${d.total} € au total)`, `Prochain pas : ${d.prochainPas}`, '',
     ...p.reponses.map((r) => `- ${r.question}\n  → ${r.reponse}`),
   ].join('\n');
   return `mailto:axel.dhondt@sopial.fr?subject=${encodeURIComponent(`Candidature — ${p.contact.projet}`)}&body=${encodeURIComponent(body)}`;
 }
 
-const zones = [...document.querySelectorAll('.zone')];
-const stage = $('track-stage');
-const lists = [...stage.querySelectorAll('.track-list')];
+const lists = [...document.querySelectorAll('#problemes .track-list')];
 function lightMetric(list, m) {
   list.classList.toggle('lit', !!m);
   list.querySelectorAll('.col-proofs li').forEach((li) => li.classList.toggle('hl', li.dataset.metric === m));
 }
 const openMetric = (list) => list.querySelector('.problem[open]')?.dataset.metric ?? null;
-function pickTrack(track) {
-  zones.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.track === track)));
-  zones[0].parentElement.classList.add('has-choice');
-  lists.forEach((l) => { l.classList.toggle('on', l.dataset.track === track); l.inert = l.dataset.track !== track; });
-  stage.classList.add('chosen');
-}
-zones.forEach((z) => {
-  z.addEventListener('click', () => pickTrack(z.dataset.track));
-  z.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pickTrack(z.dataset.track); });
-});
 lists.forEach((l) => {
-  l.inert = true;
   l.querySelectorAll('.problem').forEach((d) => {
     d.addEventListener('toggle', () => {
       if (d.open) l.querySelectorAll('.problem[open]').forEach((o) => { if (o !== d) o.open = false; });
