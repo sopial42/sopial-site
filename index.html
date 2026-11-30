@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sopial — Confrontez-vous, vraiment !</title>
+<meta name="description" content="On sait coder vite. Alors on ne code pas tout de suite. Sopial accompagne les fondateurs de l'idée à la levée.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="hud">
+  <a class="hud-logo" href="#top">SOPIAL</a>
+  <div class="hud-stats" aria-live="polite">
+    <span>ALT <b id="alt">0000</b> M</span>
+    <span>PREUVE <b id="hud-proof">-</b>/5</span>
+  </div>
+</header>
+
+<main>
+  <section id="top" class="screen hero" data-alt="0">
+    <p class="kicker">SOPIAL PRÉSENTE</p>
+    <h1 class="pixel-title big"><span class="nowrap">CONFRONTEZ&#8209;VOUS,</span><br>VRAIMENT&nbsp;!</h1>
+    <div class="card">
+      <p class="why">Vous avez la vision. Nous avons la méthode, les outils et le réseau.</p>
+      <p>Nos agents IA ne sortent pas d'une boîte : on les construit avec vous, sur votre produit, vos règles métier et vos garde-fous. Ils travaillent à votre façon, et vous gagnez en autonomie à chaque étape.</p>
+      <p>Vous restez concentré sur ce qui compte vraiment : <b>vos utilisateurs</b>.</p>
+    </div>
+    <div class="duo">
+      <div class="card">
+        <p class="level-tag">NOS MANTRAS</p>
+        <ul class="checks">
+          <li><b>On sait coder vite, alors on ne code pas tout de suite.</b></li>
+          <li>Des process orientés produit sont la clé de l'accélération à l'heure de l'intelligence artificielle.</li>
+          <li>L'écart entre votre produit rêvé et la réalité de vos utilisateurs peut être immense : on mesure d'abord cet écart.</li>
+          <li>Chaque décision est consciente, et ses impacts sont mesurables.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="level-tag">NOTRE MÉTHODE</p>
+        <ul class="checks">
+          <li>Nous planifions ensemble ; vous livrez et mesurez les résultats en autonomie.</li>
+          <li>De l'idée à la levée de fonds, nous vous entourons.</li>
+        </ul>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#pour-qui">PRENEZ DE LA HAUTEUR ▼</a>
+  </section>
+
+  <section id="pour-qui" class="screen" data-alt="1000">
+    <h2 class="pixel-title">VOUS ÊTES AU<br>BON ENDROIT SI…</h2>
+    <div class="card">
+      <ul class="checks">
+        <li>vous avez une idée, et peut-être déjà un produit ;</li>
+        <li>vous êtes prêt à vous entourer et à vous en donner les moyens.</li>
+      </ul>
+      <p>Beaucoup de projets prometteurs calent parce qu'on en fait trop, trop vite. Nous faisons les choses dans l'ordre, et c'est pour ça que ça va vite.</p>
+    </div>
+  </section>
+
+  <section id="jamais-plus" class="screen" data-alt="1500">
+    <p class="level-tag">BONUS STAGE</p>
+    <h2 class="pixel-title">CE QU'ON A FAIT…<br>ET QU'ON NE<br>REFERA PLUS</h2>
+    <div class="card">
+      <p>Avec l'IA, on peut coder une fonctionnalité par jour. On l'a fait : des centaines de boutons en quelques semaines. Puis on a mesuré.</p>
+    </div>
+    <div class="compare card" id="compare">
+      <div class="pane before" aria-label="Avant : un écran surchargé">
+        <div class="appbar"><span>MonApp v12</span><span class="dots">● ● ●</span></div>
+        <div class="feature-grid" id="feature-grid"></div>
+      </div>
+      <div class="pane after" aria-label="Après : un écran centré sur l'essentiel">
+        <div class="appbar"><span>MonApp</span><span class="dots">● ● ●</span></div>
+        <div class="after-body">
+          <p class="after-title">Bonjour Claire 👋</p>
+          <button type="button" class="big-action">Nouveau dossier</button>
+          <button type="button" class="big-action alt">Mes dossiers</button>
+          <button type="button" class="big-action alt">Partager</button>
+        </div>
+      </div>
+      <span class="tag tag-before">AVANT</span><span class="tag tag-after">APRÈS</span>
+      <input type="range" min="0" max="100" value="55" id="compare-range" aria-label="Glisser pour comparer avant et après">
+      <div class="handle" aria-hidden="true"></div>
+    </div>
+    <div class="compare-controls">
+      <button type="button" class="btn" id="heatmap-btn" aria-pressed="false">AFFICHER L'USAGE RÉEL</button>
+      <p class="usage-stats" id="usage-stats" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <p class="rule">Aujourd'hui, on mesure d'abord, et on ne garde que ce que vos utilisateurs utilisent.</p>
+      <p class="small">Illustration inspirée de cas réels.</p>
+    </div>
+  </section>
+
+  <section id="niveau-1" class="screen" data-alt="2000">
+    <p class="level-tag">NIVEAU 1</p>
+    <h2 class="pixel-title">CONFRONTATION</h2>
+    <div class="card">
+      <p>Avant d'écrire une ligne de code, on met votre idée face à ceux qui l'achèteront. Une page avec un prix, une maquette cliquable, un service rendu à la main : on fabrique en quelques jours de quoi tester pour de vrai.</p>
+      <p class="rule">Notre règle : tant que personne ne l'achète, on ne construit pas.</p>
+      <p class="small">Le niveau est réussi quand des inconnus de votre cible ont précommandé, ou au moins demandé une démo ou un accès anticipé.</p>
+    </div>
+    <div class="quiz" data-q="q1"></div>
+    <div class="quiz" data-q="q2"></div>
+    <div class="quiz" data-q="q3"></div>
+    <button class="coin" data-stage="confrontation">INSERT COIN<small>Envoyer pour analyse</small></button>
+  </section>
+
+  <section id="niveau-2" class="screen" data-alt="4000">
+    <p class="level-tag">NIVEAU 2</p>
+    <h2 class="pixel-title">CONSTRUCTION</h2>
+    <div class="card">
+      <p>Votre idée tient : maintenant, on construit. On installe chez vous un environnement de développement par agents IA, avec des garde-fous précis : sécurité, tests, conformité.</p>
+      <p class="rule">Dans ce cadre, vous êtes libre.</p>
+      <p>On avance par sessions de 1 à 4 semaines, chacune avec un objectif fixé ensemble.</p>
+      <p><b>Votre produit existe déjà mais coince ?</b> On commence par une mise à niveau : sécurité, stabilité, garde-fous. C'est ce qui permet de passer les questionnaires des gros clients, les audits des investisseurs et la croissance sans casse.</p>
+    </div>
+    <div class="quiz" data-q="q4"></div>
+    <div class="quiz" data-q="q5"></div>
+    <div class="quiz" data-q="q6"></div>
+    <button class="coin" data-stage="construction">INSERT COIN<small>Envoyer pour analyse</small></button>
+  </section>
+
+  <section id="niveaux-3-4" class="screen" data-alt="8000">
+    <div class="locked-grid">
+      <div class="card locked">
+        <p class="level-tag">NIVEAU 3 🔒</p>
+        <h2 class="pixel-title sm">ACCÉLÉRATION</h2>
+        <p>Vos premiers clients sont là : on monte la machine pour en trouver d'autres.</p>
+      </div>
+      <div class="card locked">
+        <p class="level-tag">NIVEAU 4 🔒</p>
+        <h2 class="pixel-title sm">EXPLOSION</h2>
+        <p>Vous avez trouvé votre business : on lève des fonds, avec notre réseau.</p>
+      </div>
+    </div>
+    <form class="card notify" id="notify">
+      <p class="blink">COMING SOON</p>
+      <label for="notify-email">Être prévenu à l'ouverture</label>
+      <div class="row">
+        <input id="notify-email" type="email" required placeholder="vous@startup.fr" autocomplete="email">
+        <button type="submit" class="btn">ME PRÉVENIR</button>
+      </div>
+      <p class="small" id="notify-msg" hidden>C'est noté. On vous écrit dès que ça décolle.</p>
+    </form>
+  </section>
+
+  <section id="ensemble" class="screen" data-alt="10000">
+    <h2 class="pixel-title">ENSEMBLE,<br>PAS CLIENT<br>ET FOURNISSEUR</h2>
+    <div class="card">
+      <p>On prend une petite part de votre société, en plus d'honoraires accessibles : on gagne surtout quand vous réussissez.</p>
+      <p>Aucun engagement au départ. On s'engage vraiment ensemble après une première preuve de succès, définie par écrit dès le premier jour.</p>
+    </div>
+  </section>
+
+  <section id="scores" class="screen" data-alt="12000">
+    <h2 class="pixel-title">HIGH SCORES</h2>
+    <ol class="card highscores">
+      <li><span>1UP</span>Un produit créé de zéro, ses premiers utilisateurs, 50 k€ levés.</li>
+      <li><span>2UP</span>Une levée d'un million d'euros accompagnée avec notre réseau.</li>
+      <li><span>3UP</span>Des prototypes réalisés pour un budget minime, jusqu'aux premiers utilisateurs.</li>
+      <li><span>4UP</span>Une application métier qui a grandi de 1 à 10.</li>
+    </ol>
+  </section>
+
+  <section id="diagnostic" class="screen" data-alt="15000">
+    <h2 class="pixel-title">VOTRE SCORE</h2>
+    <div class="card score" id="score">
+      <p class="empty">Répondez aux questions en montant : votre diagnostic s'affiche ici.</p>
+    </div>
+    <form class="card analyse" id="analyse">
+      <p class="level-tag" id="analyse-stage">ANALYSE</p>
+      <h3>Envoyez-nous vos réponses, on vous répond avec notre analyse.</h3>
+      <div class="fields">
+        <label>Prénom et nom<input name="nom" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Nom du projet<input name="projet" required></label>
+        <label class="wide">Votre projet en une phrase<textarea name="pitch" rows="3" required></textarea></label>
+      </div>
+      <label class="consent"><input type="checkbox" name="ok" required> <span>J'accepte que Sopial utilise ces informations pour me répondre. Elles restent confidentielles (<a href="confidentialite.html">en savoir plus</a>).</span></label>
+      <button class="coin" type="submit">INSERT COIN<small>Envoyer pour analyse</small></button>
+      <p class="small" id="analyse-msg" hidden></p>
+    </form>
+    <p class="small center">Rien ne quitte votre écran tant que vous n'envoyez pas. Aucun cookie, aucun traceur.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="mailto:axel.dhondt@sopial.fr">Contact</a>
+</footer>
+
+
+<script src="quiz.js"></script>
+<script src="compare.js"></script>
+<script type="module" src="sky.js"></script>
+</body>
+</html>
