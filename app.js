@@ -394,6 +394,7 @@ $('apply').addEventListener('submit', async (e) => {
   const f = new FormData(form);
   const d = compute(answers);
   const payload = {
+    site: f.get('site') || undefined,
     contact: { nom: f.get('nom'), email: f.get('email'), projet: f.get('projet'), pitch: f.get('pitch') },
     diagnostic: { preuve: LADDER[d.proof], prochainPas: d.next, total: d.total, mois: months, mensuel: monthly(d.total), detail: d.parts, profil: Object.fromEntries(AXES.map((a, i) => [a, Math.round(d.values[i])])) },
     reponses: QUESTIONS.map((q) => ({ question: q.title, reponse: choiceOf(answers, q.id)?.label ?? null, detail: details[q.id] || null })),
